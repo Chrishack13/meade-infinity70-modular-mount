@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meade Infinity 70 — Modular Tripod &amp; Motorized Az/El 3D Showcase</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: rgba(15, 23, 36, 0.86);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #162033 0%, #0b0f17 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    #viewport { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .topbar {
+      position: fixed; top: 14px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; pointer-events: none; z-index: 10;
+    }
+    .brand {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .pill-link, .btn-sm {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px; font-weight: 600;
+      padding: 8px 13px; border-radius: 10px;
+      cursor: pointer; transition: 0.16s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill-link:hover, .btn-sm:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(30, 41, 59, 0.92);
+    }
+
+    .panel {
+      position: fixed; top: 82px; left: 14px;
+      width: 320px; max-height: calc(100vh - 102px);
+      overflow-y: auto;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      z-index: 10;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .panel::-webkit-scrollbar { width: 6px; }
+    .panel::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 3px; }
+
+    .sec-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--muted);
+      margin: 12px 0 8px;
+    }
+    .sec-title:first-child { margin-top: 2px; }
+
+    .preset-list { display: flex; flex-direction: column; gap: 6px; }
+    .preset-btn {
+      width: 100%; text-align: left;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px; border-radius: 10px;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .preset-btn:hover { border-color: rgba(56, 189, 248, 0.55); }
+    .preset-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.22));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25) inset;
+    }
+    .preset-name { font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .preset-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tag {
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .tag-v2 { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .tag-road { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+
+    .control-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .slider-row { margin-bottom: 8px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex; justify-content: space-between;
+      font-size: 11.5px; margin-bottom: 4px;
+    }
+    .slider-val { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); cursor: pointer;
+    }
+
+    .toggle-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .toggle-btn {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px; font-weight: 600;
+      padding: 7px 8px; border-radius: 8px;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .toggle-btn.on {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .toggle-btn:hover { border-color: var(--accent); }
+
+    .specs-card {
+      font-size: 11.5px; line-height: 1.5; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .specs-card strong { color: #fff; }
+    .dl-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+    .dl-item {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; padding: 6px 9px; border-radius: 8px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+    }
+    .dl-item:hover { border-color: var(--accent); color: #fff; }
+    .dl-item span:last-child { color: var(--accent); font-weight: 700; }
+
+    .hud-bottom {
+      position: fixed; right: 14px; bottom: 14px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 11px; color: var(--muted);
+      z-index: 10;
+    }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      transition: opacity 0.3s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loader-text { font-size: 13px; color: var(--text); font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .panel {
+        top: auto; bottom: 10px; left: 10px; right: 10px;
+        width: auto; max-height: 44vh;
+      }
+      .hud-bottom { display: none; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loader-text">Loading Meade Infinity 70 CAD assemblies (0 / 12)...</div>
+  </div>
+
+  <div id="viewport"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Meade Infinity 70 — Modular Tripod &amp; Az/El Mount</h1>
+        <p>45.6&deg; Calibrated Zero-Play Adapter &bull; 137 MHz NOAA &bull; Telescopes &amp; Dishes</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="pill-link" href="https://github.com/Chrishack13/meade-infinity70-modular-mount" target="_blank" rel="noopener">
+        GitHub Repository &rarr;
+      </a>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="sec-title">Configuration</div>
+    <div class="preset-list">
+      <button class="preset-btn active" data-preset="universal">
+        <div class="preset-name">Full Tripod + Universal Adapter <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-sub">128&times;104 mm level platform (1/4&quot;-20 + 12&times; M5 + NOAA)</div>
+      </button>
+      <button class="preset-btn" data-preset="noaa">
+        <div class="preset-name">Tripod + NOAA 137 MHz V-Dipole <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-sub">Single-side quick mount + 534 mm V-dipole rods</div>
+      </button>
+      <button class="preset-btn" data-preset="closeup">
+        <div class="preset-name">Adapter Close-Up (Y-Fork Fit) <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-sub">Inspect 3D-tapered 45.6&deg; flared lugs &amp; M8 traps</div>
+      </button>
+      <button class="preset-btn" data-preset="motorized_telescope">
+        <div class="preset-name">2-Axis Stepper + Telescope <span class="tag tag-road">Phase 2/3</span></div>
+        <div class="preset-sub">NEMA 17 Az/El GoTo head + Vixen refractor OTA</div>
+      </button>
+      <button class="preset-btn" data-preset="motorized_dish">
+        <div class="preset-name">2-Axis Stepper + Parabolic Dish <span class="tag tag-road">Phase 2/3</span></div>
+        <div class="preset-sub">Swappable L/S-band satellite dish on same saddle</div>
+      </button>
+    </div>
+
+    <div id="explode-box" class="control-box" style="display:none;">
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Exploded Insertion Along 45.6&deg; Notch</span>
+          <span class="slider-val" id="explode-val">0 mm</span>
+        </div>
+        <input type="range" id="explode-slider" min="0" max="60" value="0" step="1" />
+      </div>
+    </div>
+
+    <div id="azel-box" class="control-box" style="display:none;">
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Azimuth (Axis 1)</span>
+          <span class="slider-val" id="az-val">-28&deg;</span>
+        </div>
+        <input type="range" id="az-slider" min="-180" max="180" value="-28" step="1" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Elevation (Axis 2)</span>
+          <span class="slider-val" id="el-val">32&deg;</span>
+        </div>
+        <input type="range" id="el-slider" min="0" max="90" value="32" step="1" />
+      </div>
+      <button class="toggle-btn" id="btn-track" style="width:100%; margin-top:6px;">
+        Auto-Track Satellite Pass
+      </button>
+    </div>
+
+    <div class="sec-title">View Controls</div>
+    <div class="toggle-grid">
+      <button class="toggle-btn" id="btn-autorotate">Auto-Rotate</button>
+      <button class="toggle-btn" id="btn-wireframe">Wireframe</button>
+      <button class="toggle-btn on" id="btn-grid">Floor Grid</button>
+      <button class="toggle-btn" id="btn-reset">Reset Camera</button>
+    </div>
+
+    <div class="sec-title">Calibration &amp; Specs</div>
+    <div class="specs-card" id="specs-text">
+      <strong>Calibrated Notch Angle:</strong> 45.6&deg; (v1 40.5&deg; &rarr; v2.0 44.3&deg; &rarr; v2.1 45.6&deg;)<br/>
+      <strong>Flared Wedge Lug:</strong> 15.80 mm / 1.5&deg; &rarr; 15.96 mm / 1.85&deg;<br/>
+      <strong>Fork Span / Inner Gap:</strong> 107.3 mm / 86.9 mm<br/>
+      <strong>Hardware:</strong> M8 pivot bolts + captive hex nut traps
+    </div>
+
+    <div class="sec-title">Printable v2.1 STLs (Z=0 Ready)</div>
+    <div class="dl-list">
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v2/1_fit_test_fast_v2.stl" download="1_fit_test_fast_v2.stl">
+        <span>1. Fast Fit-Test Gauge (~13 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v2/2_noaa_137mhz_single_side_mount.stl" download="2_noaa_137mhz_single_side_mount.stl">
+        <span>2. NOAA 137 MHz Single Mount (~39 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v2/3_full_universal_adapter_v2.stl" download="3_full_universal_adapter_v2.stl">
+        <span>3. Full Universal Adapter (~190 g)</span><span>STL &darr;</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="hud-bottom">
+    Left drag: Orbit &bull; Right drag: Pan &bull; Scroll: Zoom
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+    const container = document.getElementById('viewport');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 1, 8000);
+    camera.position.set(760, 260, 920);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, -320, 40);
+
+    // Studio & rim lighting
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(650, 900, 750);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 100;
+    keyLight.shadow.camera.far = 3200;
+    const d = 900;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.85);
+    fillLight.position.set(-700, 350, -500);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfef3c7, 0.55);
+    rimLight.position.set(100, -400, -700);
+    scene.add(rimLight);
+
+    // Ground floor grid at Z_world = -960 mm in OpenSCAD => Y_three = -960
+    const floorGrid = new THREE.GridHelper(2200, 22, 0x334155, 0x1e293b);
+    floorGrid.position.set(0, -960, 74);
+    scene.add(floorGrid);
+
+    // OpenSCAD Z-up -> Three.js Y-up root transform
+    const worldRoot = new THREE.Group();
+    worldRoot.rotation.x = -Math.PI / 2;
+    scene.add(worldRoot);
+
+    // Articulated motorized pivot hierarchy (in OpenSCAD coords inside worldRoot)
+    const turretPivot = new THREE.Group();
+    turretPivot.position.set(0, -8, 58);
+    worldRoot.add(turretPivot);
+
+    const elPivot = new THREE.Group();
+    elPivot.position.set(0, 0, 90);
+    turretPivot.add(elPivot);
+
+    // PBR Materials
+    const mats = {
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.28 }),
+      castBlack: new THREE.MeshStandardMaterial({ color: 0x1f242c, metalness: 0.35, roughness: 0.65 }),
+      plaBlue: new THREE.MeshStandardMaterial({ color: 0x2b7de9, metalness: 0.08, roughness: 0.45 }),
+      plaCyan: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.08, roughness: 0.45 }),
+      steel: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.22 }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xebb305, metalness: 0.45, roughness: 0.38 }),
+      stepper: new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.55, roughness: 0.42 }),
+      otaBlue: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.52, roughness: 0.30 }),
+      dishWhite: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.25, roughness: 0.42 }),
+    };
+
+    const loader = new STLLoader();
+    const parts = {};
+    const specs = [
+      { key: 'tripodAlu', file: 'models/tripod_aluminum.stl', mat: mats.aluminum, parent: worldRoot },
+      { key: 'tripodBlack', file: 'models/tripod_black.stl', mat: mats.castBlack, parent: worldRoot },
+      { key: 'adapterUniversal', file: 'models/adapter_universal_v2.stl', mat: mats.plaBlue, parent: worldRoot },
+      { key: 'adapterNoaa', file: 'models/adapter_noaa_single_v2.stl', mat: mats.plaCyan, parent: worldRoot },
+      { key: 'bolts', file: 'models/hardware_bolts.stl', mat: mats.steel, parent: worldRoot },
+      { key: 'noaaPayload', file: 'models/payload_noaa_vdipole.stl', mat: mats.gold, parent: worldRoot },
+      { key: 'azBase', file: 'models/motorized_az_base.stl', mat: mats.stepper, parent: worldRoot },
+      { key: 'azTurret', file: 'models/motorized_az_turret.stl', mat: mats.castBlack, parent: turretPivot },
+      { key: 'elSaddle', file: 'models/motorized_el_saddle.stl', mat: mats.stepper, parent: elPivot },
+      { key: 'telescope', file: 'models/payload_telescope.stl', mat: mats.otaBlue, parent: elPivot },
+      { key: 'dish', file: 'models/payload_dish.stl', mat: mats.dishWhite, parent: elPivot },
+      // Keep fit test loaded only in memory for count consistency if needed, or load all 12
+      { key: 'adapterFitTest', file: 'models/adapter_fit_test_v2.stl', mat: mats.plaBlue, parent: worldRoot },
+    ];
+
+    let loadedCount = 0;
+    const loaderEl = document.getElementById('loader');
+    const loaderText = document.getElementById('loader-text');
+
+    function loadSTL(spec) {
+      return new Promise((resolve, reject) => {
+        loader.load(
+          spec.file,
+          (geo) => {
+            geo.computeVertexNormals();
+            const mesh = new THREE.Mesh(geo, spec.mat);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            spec.parent.add(mesh);
+            parts[spec.key] = mesh;
+            loadedCount++;
+            loaderText.textContent = `Loading Meade Infinity 70 CAD assemblies (${loadedCount} / ${specs.length})...`;
+            resolve();
+          },
+          undefined,
+          (err) => reject(err)
+        );
+      });
+    }
+
+    const PRESETS = {
+      universal: {
+        cam: [740, 220, 880],
+        target: [0, -340, 40],
+        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts'],
+        explode: false,
+        azel: false,
+        gridVisible: true,
+        specs: `<strong>Active:</strong> 3_full_universal_adapter_v2.stl (~190 g PLA)<br/>
+                <strong>Angle:</strong> 45.6&deg; calibrated &rarr; 0.0&deg; dead-level<br/>
+                <strong>Top Grid:</strong> 1/4"-20 + hex trap, 12&times; M5, 35 mm NOAA<br/>
+                <strong>Lug Fit:</strong> 3D-tapered flared wedge (zero play)`
+      },
+      noaa: {
+        cam: [780, 320, 920],
+        target: [30, -280, -30],
+        show: ['tripodAlu', 'tripodBlack', 'adapterNoaa', 'noaaPayload'],
+        explode: false,
+        azel: false,
+        gridVisible: true,
+        specs: `<strong>Active:</strong> 2_noaa_137mhz_single_side_mount.stl (~39 g PLA)<br/>
+                <strong>Antenna:</strong> 137 MHz NOAA/METEOR V-Dipole (2&times; 534 mm rods)<br/>
+                <strong>Fastening:</strong> Twin 35.0 mm &Oslash;4.4 mm holes + zip-tie return slots<br/>
+                <strong>Mount Arm:</strong> +X fork arm (clears slow-motion rod)`
+      },
+      closeup: {
+        cam: [185, 115, 195],
+        target: [0, 8, -4],
+        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts'],
+        explode: true,
+        azel: false,
+        gridVisible: false,
+        specs: `<strong>Inspection:</strong> Y-Fork U-Notch &amp; 3D-Tapered Lug<br/>
+                <strong>Notch Flare:</strong> 16.0 mm root &rarr; 16.7 mm mouth<br/>
+                <strong>Lug Taper:</strong> 15.80 mm (1.5&deg;) &rarr; 15.96 mm (1.85&deg;)<br/>
+                <strong>Use slider above</strong> to slide adapter along 45.6&deg; axis`
+      },
+      motorized_telescope: {
+        cam: [780, 340, 860],
+        target: [0, -210, 30],
+        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts', 'azBase', 'azTurret', 'elSaddle', 'telescope'],
+        explode: false,
+        azel: true,
+        gridVisible: true,
+        specs: `<strong>Phase 2/3 Concept:</strong> Dual-Axis Stepper Az/El GoTo<br/>
+                <strong>Actuators:</strong> 2&times; NEMA 17 + TMC2209 + ESP32/STM32<br/>
+                <strong>Interface:</strong> Universal Vixen dovetail clamp saddle<br/>
+                <strong>Control:</strong> LX200 / OnStep / Stellarium / MeteorTrack`
+      },
+      motorized_dish: {
+        cam: [820, 350, 900],
+        target: [0, -200, 30],
+        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts', 'azBase', 'azTurret', 'elSaddle', 'dish'],
+        explode: false,
+        azel: true,
+        gridVisible: true,
+        specs: `<strong>Phase 2/3 Concept:</strong> Satellite Dish Tracker<br/>
+                <strong>Payload:</strong> &Oslash;420 mm L-band / S-band parabolic dish<br/>
+                <strong>Interface:</strong> Swaps cleanly onto same Vixen saddle<br/>
+                <strong>Software:</strong> Hamlib rotctld / Gpredict / SatDump`
+      }
+    };
+
+    let activePreset = 'universal';
+    let showGrid = true;
+    let wireframe = false;
+    let autoTrack = false;
+    let camAnim = null;
+
+    const explodeSlider = document.getElementById('explode-slider');
+    const explodeVal = document.getElementById('explode-val');
+    const azSlider = document.getElementById('az-slider');
+    const elSlider = document.getElementById('el-slider');
+    const azVal = document.getElementById('az-val');
+    const elVal = document.getElementById('el-val');
+
+    function applyVisibilityAndPose() {
+      const cfg = PRESETS[activePreset];
+      const showSet = new Set(cfg.show);
+
+      for (const [k, mesh] of Object.entries(parts)) {
+        mesh.visible = showSet.has(k);
+      }
+      floorGrid.visible = showGrid;
+
+      // Exploded view offset along 45.6 deg U-notch axis
+      const exp = cfg.explode ? parseFloat(explodeSlider.value) : 0;
+      explodeVal.textContent = `${exp} mm`;
+      if (parts.adapterUniversal) {
+        const rad = THREE.MathUtils.degToRad(45.6);
+        parts.adapterUniversal.position.set(0, exp * Math.cos(rad), exp * Math.sin(rad));
+      }
+      if (parts.bolts) {
+        parts.bolts.visible = showSet.has('bolts') && exp === 0;
+      }
+
+      // Azimuth & Elevation rotation
+      const az = parseFloat(azSlider.value);
+      const el = parseFloat(elSlider.value);
+      azVal.textContent = `${az.toFixed(0)}°`;
+      elVal.textContent = `${el.toFixed(0)}°`;
+      turretPivot.rotation.z = THREE.MathUtils.degToRad(az);
+      elPivot.rotation.x = THREE.MathUtils.degToRad(el);
+    }
+
+    function setPreset(name, animateCam = true) {
+      activePreset = name;
+      const cfg = PRESETS[name];
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.preset === name);
+      });
+      document.getElementById('explode-box').style.display = cfg.explode ? 'block' : 'none';
+      document.getElementById('azel-box').style.display = cfg.azel ? 'block' : 'none';
+      document.getElementById('specs-text').innerHTML = cfg.specs;
+
+      showGrid = cfg.gridVisible;
+      document.getElementById('btn-grid').classList.toggle('on', showGrid);
+
+      if (!cfg.azel && autoTrack) {
+        autoTrack = false;
+        document.getElementById('btn-track').classList.remove('on');
+      }
+
+      applyVisibilityAndPose();
+
+      if (animateCam) {
+        camAnim = {
+          startPos: camera.position.clone(),
+          endPos: new THREE.Vector3(...cfg.cam),
+          startTarget: controls.target.clone(),
+          endTarget: new THREE.Vector3(...cfg.target),
+          t: 0,
+        };
+      } else {
+        camera.position.set(...cfg.cam);
+        controls.target.set(...cfg.target);
+        controls.update();
+      }
+    }
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setPreset(btn.dataset.preset, true));
+    });
+
+    explodeSlider.addEventListener('input', applyVisibilityAndPose);
+    azSlider.addEventListener('input', () => { autoTrack = false; document.getElementById('btn-track').classList.remove('on'); applyVisibilityAndPose(); });
+    elSlider.addEventListener('input', () => { autoTrack = false; document.getElementById('btn-track').classList.remove('on'); applyVisibilityAndPose(); });
+
+    document.getElementById('btn-autorotate').addEventListener('click', (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 1.2;
+      e.currentTarget.classList.toggle('on', controls.autoRotate);
+    });
+
+    document.getElementById('btn-wireframe').addEventListener('click', (e) => {
+      wireframe = !wireframe;
+      Object.values(mats).forEach((m) => { m.wireframe = wireframe; });
+      e.currentTarget.classList.toggle('on', wireframe);
+    });
+
+    document.getElementById('btn-grid').addEventListener('click', (e) => {
+      showGrid = !showGrid;
+      e.currentTarget.classList.toggle('on', showGrid);
+      applyVisibilityAndPose();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      setPreset(activePreset, true);
+    });
+
+    document.getElementById('btn-track').addEventListener('click', (e) => {
+      autoTrack = !autoTrack;
+      e.currentTarget.classList.toggle('on', autoTrack);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Load all STL meshes
+    Promise.all(specs.map(loadSTL))
+      .then(() => {
+        setPreset('universal', false);
+        loaderEl.classList.add('hidden');
+      })
+      .catch((err) => {
+        console.error(err);
+        loaderText.textContent = 'Failed to load 3D STL models. Check console / GitHub Pages path.';
+      });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (camAnim) {
+        camAnim.t = Math.min(1, camAnim.t + dt * 2.4);
+        const s = camAnim.t * camAnim.t * (3 - 2 * camAnim.t);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, s);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, s);
+        if (camAnim.t >= 1) camAnim = null;
+      }
+
+      if (autoTrack && PRESETS[activePreset].azel) {
+        const t = clock.elapsedTime * 0.45;
+        const az = Math.sin(t) * 140;
+        const el = 12 + (Math.cos(t * 1.3) * 0.5 + 0.5) * 68;
+        azSlider.value = az.toFixed(0);
+        elSlider.value = el.toFixed(0);
+        applyVisibilityAndPose();
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
