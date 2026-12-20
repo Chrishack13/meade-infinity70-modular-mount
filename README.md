@@ -1,7 +1,7 @@
 # Meade Infinity 70 — `v3.0 Direct-Hub Triple-Lock` Universal Tripod Base
 
 [![Interactive 3D Viewer](https://img.shields.io/badge/3D%20Showcase-Live%20GitHub%20Pages-38bdf8?style=for-the-badge&logo=three.js&logoColor=white)](https://chrishack13.github.io/meade-infinity70-modular-mount/)
-[![Collision Audit](https://img.shields.io/badge/manifold3d%20Audit-14%2F14%20%3D%200.000%20mm%C2%B3-22c55e?style=for-the-badge)](scripts/verify_v3_direct_hub.py)
+[![Collision Audit](https://img.shields.io/badge/manifold3d%20Audit-16%2F16%20%3D%200.000%20mm%C2%B3-22c55e?style=for-the-badge)](scripts/verify_v3_direct_hub.py)
 [![3D Printable](https://img.shields.io/badge/3D%20Print-6%20Zero--Support%20STLs-f97316?style=for-the-badge)](stl/v3)
 [![Motorized Companion](https://img.shields.io/badge/Az%2FEl%20Mount-Direct%206%C3%97M8%20Mate-0ea5e9?style=for-the-badge)](https://github.com/Chrishack13/motorized-azel-heavy-mount)
 [![Field Proven](https://img.shields.io/badge/Field%20Capture-METEOR--M2--4%2016.1%20dB-a855f7?style=for-the-badge)](https://github.com/Chrishack13/meteor-m2-4-coastal-lrpt-capture)
@@ -19,8 +19,8 @@ Removing the stock cast-aluminum Y-fork eliminates **`137 mm` of cantilever heig
 
 Unlike the stock `Ø21.9 mm` aluminum plug (which had **`0.5 mm` radial slop** inside the `Ø22.4 mm` bore and relied purely on friction from a single side screw!), **`v3.0` uses a true Triple-Lock mechanical architecture**:
 
-1. **Anti-Rotation — Tri-Wing 6-Face Valley Wedges (`0.0°` rotational play):**
-   An outer `Ø44 mm` collar hugs the `Ø31.7 mm` turret and drops tapered valley wedges between all three `25.0 mm`-wide cast radial arms (`120°` apart), transferring azimuth torque across **6 large cast aluminum faces** at `r ≈ 20–26 mm` instead of a single `M6` screw (`406 N/face` vs `2,232 N` point load at `25 N·m`!).
+1. **Anti-Rotation — Dual Unbroken Valley Wedges (`v3.1`, `0.0°` play):**
+   An outer `Ø44 mm` collar hugs the `Ø31.7 mm` turret and drops **two massive unbroken `~140 mm²` valley wedges** (`210°` & `330°`, fragile front prongs removed in `v3.1`!) between the three `25.0 mm`-wide cast radial arms (`120°` apart), locking azimuth torque across **4 broad cast aluminum faces** at `r ≈ 21.5 mm` (`581 N/face` vs `2,232 N` point load on a single `M6` screw at `25 N·m`!).
 2. **Axial Preload & Bending Stiffness — Steel `M10 × 100` Grade 8.8 Tie-Rod:**
    A central `Ø22.15 mm` pilot carries a flush-recessed `M10×100` steel bolt down through the open bottom bore to a printed centering plug, `DIN 9021` fender washer, and ergonomic 5-lobe star knob (`3.80 mm` internal crush gap). **Steel carries bending tension; PETG works 100% in compression.**
 3. **Positive Side `M6` Safety Lock — 5-Second Quick-Release Mode:**
@@ -34,7 +34,7 @@ Unlike the stock `Ø21.9 mm` aluminum plug (which had **`0.5 mm` radial slop** i
 | **Motorized Mount Interface (`04_az_base_housing`)** | Requires extra `01_base_adapter_meade_v2.stl` | **Direct `6× M8` (`Ø136 BCD`) + centering ring — ZERO extra adapter!** |
 | **Deck Mounting Points** | `12× M5` + `1× 1/4"-20` + `1×` NOAA | **`35` total: `6× M8`, `16× M5`, `4× M6` (`80×80`), NOAA `35 mm` + zip/coax slots, `2× 1/4"-20`, center `M10` / `1/4"-20`** |
 | **Supports Required (Ender 3)** | Touching buildplate | **ZERO SUPPORTS (`0`) on all 6 STLs!** |
-| **Exact `manifold3d` Collision Audit** | Calibrated empirically | **`14 / 14 = 0.000 mm³` (incl. `04_az_base_housing` & `05_az_drive_pod`)** |
+| **Exact `manifold3d` Collision Audit** | Calibrated empirically | **`16 / 16 = 0.000 mm³` (incl. open `M10` bore, `04_az_base_housing` & `05_az_drive_pod`)** |
 
 ---
 
@@ -65,8 +65,8 @@ Unlike the stock `Ø21.9 mm` aluminum plug (which had **`0.5 mm` radial slop** i
 
 | # | File | Dimensions (`mm`) | Est. PETG | Purpose |
 | :---: | :--- | :---: | :---: | :--- |
-| **1** | [`1_v3_fit_test_spider_gauge.stl`](stl/v3/1_v3_fit_test_spider_gauge.stl) | `52 × 46 × 51` | ~`33 g` | **PRINT FIRST!** Tests `Ø22.15` pilot, `Ø32.1` collar, 3 valley wedges & blind `M6` alignment |
-| **2** | [`2_v3_direct_hub_universal_base.stl`](stl/v3/2_v3_direct_hub_universal_base.stl) | `162 × 162 × 72` | ~`252 g` | **Flagship `Ø162×14 mm` Universal Base** (`35` holes/slots, captive `M8` & `1/4"-20` traps) |
+| **1** | [`1_v3_fit_test_spider_gauge.stl`](stl/v3/1_v3_fit_test_spider_gauge.stl) | `52 × 46 × 51` | ~`32 g` | **PRINT FIRST!** Tests `Ø22.10` pilot, `Ø32.2` collar, 2 massive wedges & blind `M6` alignment |
+| **2** | [`2_v3_direct_hub_universal_base.stl`](stl/v3/2_v3_direct_hub_universal_base.stl) | `162 × 162 × 72` | ~`251 g` | **Flagship `Ø162×14 mm` Universal Base** (`35` holes/slots, open `M10` bore, captive `M8` & `1/4"-20`) |
 | **3** | [`3_v3_bottom_clamp_plug.stl`](stl/v3/3_v3_bottom_clamp_plug.stl) | `32 × 32 × 13.5` | ~`5 g` | Bottom centering plug with recessed `Ø30.5 mm` `DIN 9021 M10` fender washer pocket |
 | **4** | [`4_v3_m10_star_knob.stl`](stl/v3/4_v3_m10_star_knob.stl) | `51 × 52 × 17` | ~`21 g` | Ergonomic 5-lobe hand knob with captive `17.3 mm` AF `M10` hex nut trap |
 | **5** | [`5_v3_az_centering_ring.stl`](stl/v3/5_v3_az_centering_ring.stl) | `22 × 22 × 5.0` | ~`1 g` | Drop-in dowel ring centering `04_az_base_housing` above the recessed `M10` head |
@@ -74,7 +74,7 @@ Unlike the stock `Ø21.9 mm` aluminum plug (which had **`0.5 mm` radial slop** i
 
 ### Recommended Slicer Settings (PETG, `0.4 mm` nozzle)
 - `0.20 mm` layer height, **`5` walls (`2.0 mm`)**, `5` top/bottom layers, **`45% Gyroid`** infill, **Supports: `OFF`**.
-- *(One `0.20 mm` sacrificial 1-layer bridge sits at the bottom of the `Ø22.4` center counterbore on `#2` so the `M10` bore prints flawlessly upside-down — push it through with the `M10` bolt tip.)*
+- *(The `Ø10.5 mm` central `M10` bore uses a **2-layer open sequential bridge** in `v3.1` — **100% open straight through** in your slicer with **zero supports** and **zero punch-out cleanup**!)*
 
 ### Quick Hardware Summary (Full DIN Guide in [`docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md`](docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md))
 - **Triple-Lock Core:** `1× M10 × 100 mm DIN 933` (Grade `8.8`!), `1× DIN 125 M10` washer, `1× DIN 9021 M10` fender washer, `1× DIN 934` (+`DIN 985` spare) `M10` hex nut
@@ -97,12 +97,14 @@ All cast hub dimensions were measured directly on the physical Meade Infinity 70
 
 ### Automated Verification Results (`scripts/verify_v3_direct_hub.py`)
 - **Mesh Watertightness:** `6 / 6` printable STLs `watertight = True`, flat on `Z = 0.00`, fits `≤ 162 × 162 × 72 mm`.
-- **Exact `manifold3d` Volumetric Collisions:** **`14 / 14 = 0.000 mm³`** (cast hub, `Ø32` M6 knob, bottom plug, star knob, centering ring, **`04_az_base_housing.stl`**, and **`05_az_drive_pod.stl`**).
+- **Exact `manifold3d` Volumetric Collisions:** **`16 / 16 = 0.000 mm³`** (incl. **open `M10` through-bore** on `#1` & `#2`, cast hub, `Ø32` M6 knob, bottom plug, star knob, centering ring, **`04_az_base_housing.stl`**, and **`05_az_drive_pod.stl`**).
 - **2D Deck Clearances (`35` holes/slots):** Min bore-to-bore wall **`6.10 mm`**, min nut/washer gap **`2.15 mm`**, min outer rim wall **`8.75 mm`**, min gusset-to-nut clearance **`2.77 mm`**.
 - **Closed-Form Structural Safety Factors (Conservative PETG bounds):**
-  - **Valley wedge @ `25 N·m`:** `406.5 N/face` → bearing `2.90 MPa` (**FoS `15.5×`**), interlayer shear `4.98 MPa` (**FoS `3.6×`**) *(vs `2,232 N` point load on legacy single M6 screw!)*
+  - **Dual unbroken valley wedges @ `25 N·m`:** `581.4 N/face` → bearing `3.50 MPa` (**FoS `12.9×`**), interlayer shear `4.15 MPa` (**FoS `4.3×`**) *(vs `2,232 N` point load on legacy single M6 screw!)*
   - **`M10` Grade `8.8` tie-rod (`8 kN` clamp + `40 N·m` gust):** proof `33.6 kN` (**FoS `3.1×`**)
   - **`Ø31.7 mm` turret rim compression:** `20.2 MPa` (**FoS `2.7×`**, 100% compressive)
+
+> **`v3.1` Real-World Test-Print Calibration:** Removed the 2 thin `+Y` flanking prongs (leaving the 2 massive unbroken `210°`/`330°` wedges), added a rounded-arch `+Y` `M6` slot, eased fitment slightly (`pilot_od 22.15 → 22.10`, `collar_id 32.10 → 32.20`, `arm_clear 25.15/25.45 → 25.30/25.60`), and replaced the solid `0.20 mm` bridge membrane with a 2-layer open sequential `M10` counterbore bridge.
 
 ---
 

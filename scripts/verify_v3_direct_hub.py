@@ -179,14 +179,14 @@ def print_structural_margins() -> None:
     T_peak = 25.0  # N·m
     # 1) Legacy single M6 side screw @ r = 11.2 mm:
     F_m6_legacy = T_peak / 0.0112
-    # 2) v3.0 Tri-Wing 6-face valley wedges: 4 main faces (210°/330°) @ mean r=21.5 mm + 2 front faces @ r=19.5 mm
-    #    Assuming conservative 3 active faces sharing torque in one direction at r_eff = 20.5 mm:
-    A_face = 17.5 * 8.0  # 140 mm² per main valley face
-    F_per_face = T_peak / (3 * 0.0205)
+    # 2) v3.1 Dual Reinforced Unbroken Valley Wedges (210° & 330°, 4 broad faces: 2 CW + 2 CCW)
+    #    Conservative 2 active faces sharing torque in one direction at r_eff = 21.5 mm:
+    A_face = 17.5 * 9.5  # ~166 mm² per main unbroken valley face (r=16.05..26.0)
+    F_per_face = T_peak / (2 * 0.0215)
     sigma_bear = F_per_face / A_face
     fos_bear_petg = 45.0 / sigma_bear  # PETG compressive/bearing ~45 MPa conservative
-    # Shear across wedge root (~2 × 17.5 × 7 mm active area)
-    tau_shear = (T_peak / (2 * 0.0205)) / (17.5 * 7.0)
+    # Shear across BOTH unbroken wedge roots (2 × ~140 mm² root section)
+    tau_shear = (T_peak / (2 * 0.0215)) / 140.0
     fos_shear_petg = 18.0 / tau_shear  # PETG interlayer shear conservative 18 MPa
 
     # 3) M10 Grade 8.8 steel central tie-rod (proof strength 580 MPa, stress area 58.0 mm²)
@@ -203,7 +203,7 @@ def print_structural_margins() -> None:
     fos_comp_petg = 55.0 / sigma_comp_petg  # PETG compression ~55 MPa
 
     print(f"  Legacy single M6 side screw @ 25 N·m : {F_m6_legacy:6.1f} N ({F_m6_legacy/9.81:4.1f} kgf) — high slop/wear!")
-    print(f"  v3.0 Valley Wedge face load @ 25 N·m : {F_per_face:6.1f} N/face | bearing={sigma_bear:.2f} MPa (FoS {fos_bear_petg:.1f}x) | shear={tau_shear:.2f} MPa (FoS {fos_shear_petg:.1f}x)")
+    print(f"  v3.1 Dual Wedge face load @ 25 N·m   : {F_per_face:6.1f} N/face | bearing={sigma_bear:.2f} MPa (FoS {fos_bear_petg:.1f}x) | shear={tau_shear:.2f} MPa (FoS {fos_shear_petg:.1f}x)")
     print(f"  M10 Grade 8.8 central tie-rod        : proof={F_proof/1000:.1f} kN | 8 kN clamp + 40 N·m gust -> FoS {fos_m10:.1f}x")
     print(f"  PETG compression on Ø31.7 rim        : {sigma_comp_petg:.1f} MPa (FoS {fos_comp_petg:.1f}x, 100% compressive)")
 
@@ -261,7 +261,15 @@ def main() -> int:
         m_knob = load_mesh(p_knob)
         m_ring = load_mesh(p_ring)
 
+        # Explicit Open M10 Through-Bore Check on PRINT-ORIENTED STLs (zero membrane!)
+        m_bolt_test = trimesh.creation.cylinder(radius=5.0, height=90.0, sections=48)
+        m_bolt_test.apply_translation([0.0, 0.0, 40.0])
+        m_univ_print = load_mesh(STL_V3_DIR / "2_v3_direct_hub_universal_base.stl")
+        m_fit_print = load_mesh(STL_V3_DIR / "1_v3_fit_test_spider_gauge.stl")
+
         pairs = [
+            ("OPEN M10 BORE: universal_base (print STL)", m_univ_print, m_bolt_test),
+            ("OPEN M10 BORE: fit_test_spider (print STL)", m_fit_print, m_bolt_test),
             ("v3_universal_base vs cast_hub_real", m_univ, m_cast),
             ("v3_universal_base vs m6_thumbscrew_real", m_univ, m_m6),
             ("v3_fit_test_spider vs cast_hub_real", m_fit, m_cast),

@@ -77,35 +77,34 @@ hub_m6_center_z    = -11.3;   // Center axis of M6 brass thumbscrew
 hub_arm_angles     = [30, 150, 270]; // Matches meade_infinity70_tripod_showcase.scad
 hub_valley_angles  = [90, 210, 330]; // +Y (90°) hosts existing brass M6 thumbscrew
 
-// --- Triple-Lock Fitment & Tolerances (PETG / PLA @ 0.20 mm) ---
-pilot_od           = 22.15;   // 0.125 mm/side snug slip fit inside Ø22.4 bore
+// --- Triple-Lock Fitment & Tolerances (v3.1 Real-World Test Print Calibrated!) ---
+pilot_od           = 22.10;   // v3.1: -0.05 mm gentler slip fit inside Ø22.4 bore (was 22.15)
 pilot_len          = 46.0;    // Z = 0 .. -46.0 (9.3 mm above bottom rim -> crush gap!)
 pilot_chamfer      = 1.5;     // Bottom lead-in chamfer
 
-collar_id          = 32.10;   // 0.20 mm/side snug slip fit over Ø31.7 turret
+collar_id          = 32.20;   // v3.1: +0.05 mm/side gentler fit over Ø31.7 turret (was 32.10)
 collar_od          = 44.00;   // R = 22.0 mm (clears all M5/M6/NOAA holes)
 collar_bottom_z    = -21.0;   // Stops 3.5 mm above arm tops (-24.5) so rim Z=0 seats!
 
-// Tri-Wing Anti-Rotation Valley Wedges (self-centering draft hug on 6 cast faces)
+// Reinforced Dual Valley Wedges (v3.1: removed fragile +Y flanking prongs!)
+// Two massive unbroken ~140 mm² wedges at 210° & 330° lock ALL 3 cast arms across 4 broad faces.
 wedge_outer_r      = 26.0;    // Full wedge outer R (210°/330°) — clears clevises >=1.5 mm
-wedge_front_r      = 23.2;    // Reduced outer R on +Y flanking teeth (clears Ø32 M6 knob)
-wedge_top_z        = -20.0;   // Blends solidly into collar ring
+wedge_top_z        = -18.0;   // v3.1: smooth thicker transition into Ø44 collar
 wedge_bot_z        = -42.0;   // 17.5 mm vertical engagement on each cast arm wall
-arm_clear_top      = 25.15;   // Snug 0.075 mm/side fit at Z = -24.5 (self-centers!)
-arm_clear_bot      = 25.45;   // Slightly wider at Z = -42.0 for effortless drop-in
-front_slot_w       = 10.0;    // Open +Y collar slot width for M6 brass screw (X = ±5.0)
-front_slot_top_z   = -1.5;    // Clears M6 shaft comfortably while keeping rim ring solid
+arm_clear_top      = 25.30;   // v3.1: +0.075 mm/side calibrated fit (was 25.15 -> too tight in PLA)
+arm_clear_bot      = 25.60;   // v3.1: +0.075 mm/side gentler entry flare (was 25.45)
+front_slot_w       = 9.6;     // Rounded arch U-slot for M6 brass screw (X = ±4.8)
+front_slot_top_z   = -1.5;    // Top of rounded arch (center Z = -6.3)
 
 // Blind Positive M6 Side Lock Pocket (aligned at +Y, Z = -11.3 mm)
 m6_pocket_w        = 6.4;     // Width in X (0.2 mm/side around M6 screw)
 m6_pocket_h        = 7.6;     // Height (Z = -7.5 .. -15.1) before 45° teardrop roof
-m6_pocket_depth    = 4.6;     // Radial depth from pilot OD -> leaves 1.225 mm wall to M10!
+m6_pocket_depth    = 4.6;     // Radial depth from pilot OD -> leaves 1.20 mm wall to M10!
 
 // --- Central M10 Tie-Rod & Universal Top Deck (Z = 0..+26 mm) ---
-m10_bore_d         = 10.5;    // M10 clearance
+m10_bore_d         = 10.5;    // M10 clearance (100% OPEN straight through!)
 m10_cb_d           = 22.4;    // Recesses M10 hex/SHCS head+washer AND Ø22.0 dowel ring!
-m10_cb_depth       = 10.0;    // Z = +16.0 .. +26.0
-m10_sacrificial_t  = 0.20;    // 1-layer bridge at Z=+16.0 -> ZERO supports upside-down!
+m10_cb_depth       = 10.0;    // Z = +16.0 .. +26.0 (uses 2-layer open sequential bridge!)
 
 pedestal_top_z     = 12.0;    // 23.3 mm vertical span from M6 axis (-11.3) to deck (+12.0)
 deck_od            = 162.0;   // Matches 04_az_base_housing Ø162 mm universal flange
@@ -217,6 +216,24 @@ module slot_cutout(cx, cy, w, d, z0, h) {
             rrect_2d(w, d, min(w, d) * 0.35);
 }
 
+// Open 2-layer sequential bridge counterbore (upside-down print: ZERO supports, ZERO membrane!)
+// Leaves Ø10.5 mm bore 100% OPEN straight through while printing cleanly at 0.20 mm layers.
+module open_counterbore_cutout(z_seat, cb_d, cb_h, bore_d, lh = 0.20) {
+    // Main circular counterbore
+    translate([0, 0, z_seat])
+        cylinder(h = cb_h + eps, d = cb_d);
+    // Layer 1 bridge (closest to bed -> z_seat - lh .. z_seat): straight slot across bore
+    intersection() {
+        translate([0, 0, z_seat - lh])
+            cylinder(h = lh + eps, d = cb_d);
+        translate([0, 0, z_seat - lh / 2])
+            cube([cb_d + 1.0, bore_d, lh + 2 * eps], center = true);
+    }
+    // Layer 2 bridge (z_seat - 2*lh .. z_seat - lh): square opening around circular bore
+    translate([0, 0, z_seat - 1.5 * lh])
+        cube([bore_d, bore_d, lh + 2 * eps], center = true);
+}
+
 // ============================================================================
 // Shared Triple-Lock Interface Core (Z = 0 down to Z = -46.0 mm)
 // ============================================================================
@@ -271,14 +288,15 @@ module tri_wing_crown_solid() {
             translate([0, 0, collar_bottom_z])
                 cylinder(h = h_col + eps, r = r_col_out);
 
-            // 2. Full-width anti-rotation valley wedges at 210° and 330°
-            //    Ramps out at 45° from r=22.0 to r=26.0 (ZERO supports upside-down!)
+            // 2. Two massive unbroken anti-rotation valley wedges at 210° and 330°
+            //    (v3.1: fragile +Y flanking prongs removed completely; 4 broad cast faces locked!)
+            //    Ramps out smoothly from r=22.0 to r=26.0 (Z=-18..-24, ZERO supports upside-down!)
             for (va = [210, 330]) {
                 intersection() {
                     union() {
-                        // Upper 45° ramp (Z = -20 .. -24)
+                        // Upper reinforced ramp (Z = -18 .. -24, blends solidly into collar)
                         translate([0, 0, -24.0])
-                            cylinder(h = 4.0 + eps, r1 = wedge_outer_r, r2 = r_col_out);
+                            cylinder(h = 6.0 + eps, r1 = wedge_outer_r, r2 = r_col_out);
                         // Main vertical engagement body (Z = -41.0 .. -24.0)
                         translate([0, 0, -41.0])
                             cylinder(h = 17.0 + eps, r = wedge_outer_r);
@@ -287,38 +305,29 @@ module tri_wing_crown_solid() {
                             cylinder(h = 1.0 + eps, r1 = wedge_outer_r - 1.0, r2 = wedge_outer_r);
                     }
                     // Exact radial sector clip (no stray slivers!)
-                    sector_clip_3d(va, 34.0, wedge_bot_z - 1, 26, 40);
+                    sector_clip_3d(va, 34.0, wedge_bot_z - 1, 28, 40);
                 }
-            }
-
-            // 3. Front +Y (90°) flanking valley teeth (stops at r=23.2 to clear Ø32 M6 knob!)
-            //    Hugs the +Y faces of the 30° and 150° arms solidly across full height!
-            intersection() {
-                union() {
-                    translate([0, 0, -21.2])
-                        cylinder(h = 1.2 + eps, r1 = wedge_front_r, r2 = r_col_out);
-                    translate([0, 0, -41.0])
-                        cylinder(h = 19.8 + eps, r = wedge_front_r);
-                    translate([0, 0, wedge_bot_z])
-                        cylinder(h = 1.0 + eps, r1 = wedge_front_r - 1.0, r2 = wedge_front_r);
-                }
-                sector_clip_3d(90, 32.0, wedge_bot_z - 1, 26, 40);
             }
         }
 
-        // Hollow turret bore inside collar & wedges (ID = 32.10 mm, exact flush to Z = 0.0!)
+        // Hollow turret bore inside collar & wedges (ID = 32.20 mm, exact flush to Z = 0.0!)
         translate([0, 0, wedge_bot_z - 1.0])
             cylinder(h = abs(wedge_bot_z) + 1.0, r = r_col_in);
 
-        // Subtract all 3 tapered cast radial arms (leaves exact 6-face valley wedges!)
+        // Subtract all 3 tapered cast radial arms (leaves exact 4-face massive valley wedges!)
         for (a = hub_arm_angles) {
             cast_arm_cutout(a);
         }
 
-        // Open +Y front U-slot so user can drop base straight over backed-out M6 brass screw!
-        // Open at bottom (Z = -44..-1.5) -> zero overhang when printed upside-down!
-        translate([-front_slot_w / 2, r_col_in - 2.0, wedge_bot_z - 2.0])
-            cube([front_slot_w, 18.0, abs(wedge_bot_z) + 2.0 + front_slot_top_z]);
+        // Open +Y front rounded-arch U-slot so user drops base straight over backed-out M6 screw!
+        // Open downward (zero overhang when printed upside-down; rounded top eliminates stress risers!)
+        arch_r = front_slot_w / 2;
+        arch_cz = front_slot_top_z - arch_r;
+        translate([-arch_r, r_col_in - 2.0, wedge_bot_z - 2.0])
+            cube([front_slot_w, 18.0, abs(wedge_bot_z) + 2.0 + arch_cz]);
+        translate([0, r_col_in - 2.0, arch_cz])
+            rotate([-90, 0, 0])
+                cylinder(h = 18.0, r = arch_r);
     }
 }
 
@@ -362,9 +371,8 @@ module fit_test_spider_upright() {
             tri_wing_crown_solid();
         }
         triple_lock_negative_cutouts();
-        // Top M10 nut/washer test recess (3 mm deep)
-        translate([0, 0, fit_cap_t - 3.0])
-            cylinder(h = 3.5, d = m10_cb_d);
+        // Top M10 nut/washer test recess (open 2-layer sequential bridge — zero supports!)
+        open_counterbore_cutout(fit_cap_t - 3.0, m10_cb_d, 3.0, m10_bore_d);
         // Recessed +Y V-notch marking the M6 thumbscrew front side (zero protrusion!)
         translate([0, fit_cap_od / 2 + 0.5, fit_cap_t / 2])
             rotate([0, 0, 45])
@@ -395,12 +403,11 @@ module universal_deck_hole_cutouts() {
     z0 = pedestal_top_z - 1.0;
     h  = deck_t + 2.0;
 
-    // 1. Center M10 bore + top Ø22.4 × 10 mm counterbore (1-layer sacrificial bridge!)
-    //    Recesses M10 hex/SHCS head + washer flush below Z=26 AND seats Ø22.0 dowel ring.
+    // 1. Center M10 bore + top Ø22.4 × 10 mm counterbore (open 2-layer sequential bridge!)
+    //    Recesses M10 hex/SHCS head + washer flush below Z=26; M10 bore 100% OPEN straight through!
     translate([0, 0, z0])
         cylinder(h = h, d = m10_bore_d);
-    translate([0, 0, deck_top_z - m10_cb_depth])
-        cylinder(h = m10_cb_depth + eps, d = m10_cb_d);
+    open_counterbore_cutout(deck_top_z - m10_cb_depth, m10_cb_d, m10_cb_depth, m10_bore_d);
 
     // 2. 6× M8 direct motorized-mount flange (Ø136 BCD) + underside captive hex pockets
     for (a = m8_angles) {
@@ -470,13 +477,6 @@ module universal_base_upright(with_bridge = false) {
 
         // Full Ø162 mm universal deck hole array
         universal_deck_hole_cutouts();
-    }
-
-    // 1-layer (0.20 mm) sacrificial bridge at Z = +16.0 inside Ø22.4 cbore so M10 bore
-    // prints cleanly upside-down with ZERO supports! Pop out with M10 bolt tip.
-    if (with_bridge) {
-        translate([0, 0, deck_top_z - m10_cb_depth - m10_sacrificial_t])
-            cylinder(h = m10_sacrificial_t, d = m10_cb_d + 0.2);
     }
 }
 
