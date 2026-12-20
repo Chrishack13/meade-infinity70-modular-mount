@@ -92,21 +92,21 @@ def build_showcase_banner() -> None:
 
     panels = [
         (
-            RENDERS_DIR / "hero_tripod_universal_iso.png",
-            "1. Universal Level Adapter (v2.1)",
-            "Zero-play 45.6 deg flared lugs -> 0.0 deg platform",
+            RENDERS_DIR / "hero_v3_tripod_universal_iso.png",
+            "1. v3.0 Direct-Hub Triple-Lock",
+            "No Y-fork! Tri-wing crown + M10 tie-rod + M6 lock",
             (56, 189, 248),
         ),
         (
-            RENDERS_DIR / "hero_tripod_noaa_setup.png",
-            "2. 137 MHz NOAA / METEOR Field Rig",
-            "Single-side quick mount + 534 mm V-dipole",
+            RENDERS_DIR / "v3_direct_hub_cutaway.png",
+            "2. Zero-Play Internal Section",
+            "Flush M10, blind M6 pocket, 3.8 mm crush gap",
             (251, 191, 36),
         ),
         (
-            RENDERS_DIR / "hero_tripod_motorized_concept.png",
-            "3. Phase 2/3: 2-Axis Stepper Az/El",
-            "Swappable Vixen saddle for telescopes & dishes",
+            RENDERS_DIR / "hero_v3_tripod_motorized.png",
+            "3. Direct 6xM8 Motorized Az/El",
+            "Bolts straight on + NOAA 35 mm + 16xM5 + 4xM6",
             (74, 222, 128),
         ),
     ]
@@ -121,8 +121,8 @@ def build_showcase_banner() -> None:
     banner = Image.new("RGB", (w, h), (13, 17, 23))
     draw = ImageDraw.Draw(banner)
     draw.rectangle([0, 0, w, top_h], fill=(22, 27, 34))
-    draw.text((pad, 14), "Meade Infinity 70 — Modular Tripod Mount & Motorized Az/El Platform", fill=(240, 246, 252), font=f_hdr)
-    draw.text((pad, 52), "3D-Printable Zero-Play Level Adapter System: RF Antennas, Optical Telescopes, Parabolic Dishes & Autonomous GoTo Tracking", fill=(139, 148, 158), font=f_sub)
+    draw.text((pad, 14), "Meade Infinity 70 — v3.0 Direct-Hub Triple-Lock Universal Base", fill=(240, 246, 252), font=f_hdr)
+    draw.text((pad, 52), "Y-Fork Removed | 14/14 = 0.000 mm3 Verified | Direct 6xM8 Motorized Az/El, 16xM5, 4xM6, 137 MHz NOAA & 1/4-20", fill=(139, 148, 158), font=f_sub)
 
     for idx, (img_path, title, sub, accent) in enumerate(panels):
         x0 = pad + idx * (pw + pad)
@@ -144,72 +144,44 @@ def main() -> None:
     if not OPENSCAD_COM.exists():
         raise FileNotFoundError(f"OpenSCAD CLI not found at {OPENSCAD_COM}")
 
-    # 1. Export modular PBR STLs for docs/models/
+    # 1. Export modular PBR STLs for docs/models/ (v3.0 Direct-Hub + legacy v2.1)
     pbr_exports = [
-        ("part_tripod_aluminum", "tripod_aluminum.stl"),
-        ("part_tripod_black", "tripod_black.stl"),
-        ("part_adapter_universal", "adapter_universal_v2.stl"),
-        ("part_adapter_noaa", "adapter_noaa_single_v2.stl"),
-        ("part_adapter_fittest", "adapter_fit_test_v2.stl"),
-        ("part_hardware_bolts", "hardware_bolts.stl"),
-        ("part_noaa_vdipole_single", "payload_noaa_vdipole.stl"),
-        ("part_motorized_az_base", "motorized_az_base.stl"),
-        ("part_motorized_az_turret_local", "motorized_az_turret.stl"),
-        ("part_motorized_el_saddle_local", "motorized_el_saddle.stl"),
-        ("part_payload_telescope_local", "payload_telescope.stl"),
-        ("part_payload_dish_local", "payload_dish.stl"),
+        ("part_v3_tripod_alu", "v3_tripod_aluminum.stl"),
+        ("part_v3_tripod_black", "v3_tripod_black.stl"),
+        ("part_v3_universal_base", "v3_universal_base.stl"),
+        ("part_v3_bottom_hardware", "v3_bottom_hardware.stl"),
+        ("part_v3_noaa_payload", "v3_noaa_vdipole.stl"),
     ]
     for part_name, filename in pbr_exports:
         export_stl(part_name, DOCS_MODELS_DIR / filename)
 
-    # 2. Export GitHub native 3D preview showcase STLs
-    export_stl("scene_tripod_only", SHOWCASE_STL_DIR / "meade_infinity70_tripod_only.stl")
-    export_stl("scene_universal", SHOWCASE_STL_DIR / "meade_infinity70_tripod_with_adapter.stl")
-    export_stl(
-        "scene_motorized_telescope",
-        SHOWCASE_STL_DIR / "meade_infinity70_tripod_motorized_concept.stl",
-        extra_defs={"demo_az": -28, "demo_el": 32},
-    )
+    # 2. Export GitHub native 3D preview showcase STL (v3.0 Direct-Hub)
+    export_stl("scene_v3_tripod_universal", SHOWCASE_STL_DIR / "meade_infinity70_v3_direct_hub_tripod.stl")
 
-    # 3. Render high-resolution colored PNG previews
+    # 3. Render high-resolution colored PNG previews (v3.0 Direct-Hub)
     render_png(
-        "scene_universal",
-        RENDERS_DIR / "hero_tripod_universal_iso.png",
+        "scene_v3_tripod_universal",
+        RENDERS_DIR / "hero_v3_tripod_universal_iso.png",
         camera="0,0,0,72,0,34,100",
         viewall=True,
     )
     render_png(
-        "scene_universal",
-        RENDERS_DIR / "hero_tripod_side_level.png",
-        camera="0,-35,-35,88,0,90,520",
-    )
-    render_png(
-        "scene_noaa",
-        RENDERS_DIR / "hero_tripod_noaa_setup.png",
+        "scene_v3_tripod_noaa",
+        RENDERS_DIR / "hero_v3_tripod_noaa.png",
         camera="0,0,0,66,0,28,100",
         viewall=True,
     )
     render_png(
-        "scene_motorized_telescope",
-        RENDERS_DIR / "hero_tripod_motorized_concept.png",
+        "scene_v3_tripod_motorized_telescope",
+        RENDERS_DIR / "hero_v3_tripod_motorized.png",
         camera="0,0,0,70,0,38,100",
         viewall=True,
         extra_defs={"demo_az": -28, "demo_el": 28},
     )
-    render_png(
-        "scene_adapter_closeup",
-        RENDERS_DIR / "adapter_v2_closeup_iso.png",
-        camera="0,-16,-10,66,0,38,295",
-    )
-    render_png(
-        "scene_adapter_bottom",
-        RENDERS_DIR / "adapter_v2_bottom_features.png",
-        camera="0,-8,14,122,0,36,245",
-    )
 
     # 4. Build 3-panel showcase banner
     build_showcase_banner()
-    print("All assets built successfully.")
+    print("All v3.0 assets built successfully.")
 
 
 if __name__ == "__main__":

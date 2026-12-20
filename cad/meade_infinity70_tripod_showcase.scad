@@ -17,6 +17,7 @@
 // ============================================================================
 
 use <meade_infinity70_adapter_v2.scad>
+use <meade_infinity70_direct_hub_v3.scad>
 
 // --- Export Selector ---
 // Composite scenes (colored for PNG previews or full-scene showcase STLs):
@@ -793,4 +794,81 @@ if (export_part == "scene_tripod_only") {
     payload_telescope_local();
 } else if (export_part == "part_payload_dish_local") {
     payload_dish_local();
+}
+
+// ============================================================================
+// 7. v3.0 Direct-Hub Triple-Lock Tripod Showcase (Y-Fork Removed!)
+// ============================================================================
+// Origin (0, 0, 0) : Center of machined flat top rim of Ø31.7 mm cast turret.
+// Legs shifted by (0, +74, +135) -> hinge pins align at Z = -47.0, floor Z = -824.
+
+module v3_tripod_alu() {
+    translate([0, 74, 135]) {
+        color(c_alu)
+            for (a = leg_angles)
+                single_leg_aluminum(a);
+    }
+}
+
+module v3_tripod_black() {
+    color(c_cast) cast_hub_real_v3();
+    m6_thumbscrew_real_v3();
+    translate([0, 74, 135]) {
+        color(c_cast)
+            for (a = leg_angles)
+                single_leg_black_parts(a);
+        eyepiece_tray_black();
+    }
+}
+
+module v3_bottom_hardware_world() {
+    color(c_pla_noaa) bottom_plug_upright();
+    color(c_cast) star_knob_upright();
+    m10_tierod_steel_v3();
+}
+
+module v3_noaa_payload_world() {
+    translate([0, 24.0, 26.0])
+        rotate([0, 0, 180])
+            noaa_vdipole_local();
+}
+
+if (export_part == "part_v3_tripod_alu") {
+    v3_tripod_alu();
+} else if (export_part == "part_v3_tripod_black") {
+    v3_tripod_black();
+} else if (export_part == "part_v3_universal_base") {
+    color(c_pla) universal_base_upright();
+} else if (export_part == "part_v3_bottom_hardware") {
+    v3_bottom_hardware_world();
+} else if (export_part == "part_v3_noaa_payload") {
+    v3_noaa_payload_world();
+} else if (export_part == "scene_v3_tripod_universal") {
+    v3_tripod_alu();
+    v3_tripod_black();
+    color(c_pla) universal_base_upright();
+    v3_bottom_hardware_world();
+} else if (export_part == "scene_v3_tripod_noaa") {
+    v3_tripod_alu();
+    v3_tripod_black();
+    color(c_pla) universal_base_upright();
+    v3_bottom_hardware_world();
+    v3_noaa_payload_world();
+} else if (export_part == "scene_v3_tripod_motorized_telescope") {
+    v3_tripod_alu();
+    v3_tripod_black();
+    color(c_pla) universal_base_upright();
+    v3_bottom_hardware_world();
+    translate([0, 8, -8]) motorized_full_assembly(payload = "telescope");
+} else if (export_part == "scene_v3_tripod_motorized_dish") {
+    v3_tripod_alu();
+    v3_tripod_black();
+    color(c_pla) universal_base_upright();
+    v3_bottom_hardware_world();
+    translate([0, 8, -8]) motorized_full_assembly(payload = "dish");
+} else if (export_part == "scene_v3_closeup") {
+    color(c_cast) cast_hub_real_v3();
+    m6_thumbscrew_real_v3();
+    color(c_pla) universal_base_upright();
+    v3_bottom_hardware_world();
 }

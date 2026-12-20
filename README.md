@@ -1,176 +1,142 @@
-# Meade Infinity 70 — Modular Tripod Mount & Motorized Az/El Platform
+# Meade Infinity 70 — `v3.0 Direct-Hub Triple-Lock` Universal Tripod Base
 
 [![Interactive 3D Viewer](https://img.shields.io/badge/3D%20Showcase-Live%20GitHub%20Pages-38bdf8?style=for-the-badge&logo=three.js&logoColor=white)](https://chrishack13.github.io/meade-infinity70-modular-mount/)
-[![OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD%20Parametric-f97316?style=for-the-badge)](cad/meade_infinity70_adapter_v2.scad)
-[![3D Printable](https://img.shields.io/badge/3D%20Print-Ender%203%20V2%20PLA-22c55e?style=for-the-badge)](stl/v2)
+[![Collision Audit](https://img.shields.io/badge/manifold3d%20Audit-14%2F14%20%3D%200.000%20mm%C2%B3-22c55e?style=for-the-badge)](scripts/verify_v3_direct_hub.py)
+[![3D Printable](https://img.shields.io/badge/3D%20Print-6%20Zero--Support%20STLs-f97316?style=for-the-badge)](stl/v3)
+[![Motorized Companion](https://img.shields.io/badge/Az%2FEl%20Mount-Direct%206%C3%97M8%20Mate-0ea5e9?style=for-the-badge)](https://github.com/Chrishack13/motorized-azel-heavy-mount)
 [![Field Proven](https://img.shields.io/badge/Field%20Capture-METEOR--M2--4%2016.1%20dB-a855f7?style=for-the-badge)](https://github.com/Chrishack13/meteor-m2-4-coastal-lrpt-capture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=for-the-badge)](LICENSE)
 
-![Meade Infinity 70 Modular Tripod Mount Showcase](media/renders/showcase_banner.png)
+![Meade Infinity 70 v3.0 Direct-Hub Triple-Lock Showcase](media/renders/showcase_banner.png)
 
-> **Launch the interactive 3D assembly explorer:** **[chrishack13.github.io/meade-infinity70-modular-mount](https://chrishack13.github.io/meade-infinity70-modular-mount/)** — inspect the full Meade Infinity 70 tripod, explode the `45.6°` flared-lug adapter out of the Y-fork notches, and test live Azimuth/Elevation tracking with swappable telescope and parabolic dish payloads.
-
----
-
-## Project Overview & Motivation
-
-The **Meade Infinity 70** refractor comes with a sturdy, lightweight extruded-aluminum alt-azimuth tripod featuring a cast-aluminum **Y-fork head**. Without the original optical tube's side trunnions, however, the Y-fork is difficult to repurpose: its twin **U-notches are pitched upward at `45.6°`** and their cast inner walls **flare outward from `16.0 mm` to `16.7 mm`**, causing simple cylindrical pivots or parallel lugs to rock and tilt.
-
-This project converts the stock Meade Infinity 70 tripod into a **zero-play, dead-level (`0.0°`), modular mechanical foundation** using parametric 3D-printed adapters (`v2.1`):
-
-- **Locks mechanically into both flared U-notches** via **3D-tapered flared wedge lugs** (`15.80 mm / 1.5°` at the notch floor → `15.96 mm / 1.85°` at the inner boss rim) and **M8 pivot bolts with captive hex nut traps** — eliminating rotational play.
-- **Compensates the `45.6°` Y-fork pitch** to bring the upper mounting deck **dead parallel (`0.0°`)** to the tripod base.
-- **Exposes a universal mounting deck** (`128 × 104 × 10 mm`) with a central **`1/4"-20` (or `M6`) tripod socket + captive hex nut trap**, a **`12× M5` unobstructed hole grid**, and an **integrated `35.0 mm` NOAA/METEOR 137 MHz V-dipole mount**.
-- **Serves as the Level Base for Future Automation:** Designed from day one to carry arbitrary **RF antennas**, **optical telescopes**, **parabolic satellite dishes**, and an upcoming **motorized 2-axis Azimuth & Elevation (Az/El) stepper GoTo tracker**.
+> **Launch the interactive 3D assembly explorer:** **[chrishack13.github.io/meade-infinity70-modular-mount](https://chrishack13.github.io/meade-infinity70-modular-mount/)** — inspect the new **`v3.0 Direct-Hub Triple-Lock`** base on the Y-fork-free Meade Infinity 70 tripod, drag the **Z-explode slider** to expose the `M10×100` tie-rod & valley wedges, mount the **137 MHz NOAA/METEOR V-dipole**, and test live Az/El tracking with the concentric **`6× M8`** motorized mount!
 
 ---
 
-## Full 3D Tripod & Modular System Showcase
+## Why `v3.0 Direct-Hub Triple-Lock` Replaces the Y-Fork
 
-All 3D models below were built parametrically in OpenSCAD ([`cad/meade_infinity70_tripod_showcase.scad`](cad/meade_infinity70_tripod_showcase.scad)) wrapping the exact printable v2.1 adapter geometry ([`cad/meade_infinity70_adapter_v2.scad`](cad/meade_infinity70_adapter_v2.scad)).
+Removing the stock cast-aluminum Y-fork eliminates **`137 mm` of cantilever height**, the **`74 mm` horizontal offset**, and the **`45.6°` pitched U-notch compliance** — seating a **`Ø162 × 14 mm`** dead-level universal platform **directly and concentrically** on the tripod's machined `Ø31.7 mm` central cast spider hub.
 
-| Universal Level Platform (v2.1) | 45.6° → 0.0° Side Elevation |
+Unlike the stock `Ø21.9 mm` aluminum plug (which had **`0.5 mm` radial slop** inside the `Ø22.4 mm` bore and relied purely on friction from a single side screw!), **`v3.0` uses a true Triple-Lock mechanical architecture**:
+
+1. **Anti-Rotation — Tri-Wing 6-Face Valley Wedges (`0.0°` rotational play):**
+   An outer `Ø44 mm` collar hugs the `Ø31.7 mm` turret and drops tapered valley wedges between all three `25.0 mm`-wide cast radial arms (`120°` apart), transferring azimuth torque across **6 large cast aluminum faces** at `r ≈ 20–26 mm` instead of a single `M6` screw (`406 N/face` vs `2,232 N` point load at `25 N·m`!).
+2. **Axial Preload & Bending Stiffness — Steel `M10 × 100` Grade 8.8 Tie-Rod:**
+   A central `Ø22.15 mm` pilot carries a flush-recessed `M10×100` steel bolt down through the open bottom bore to a printed centering plug, `DIN 9021` fender washer, and ergonomic 5-lobe star knob (`3.80 mm` internal crush gap). **Steel carries bending tension; PETG works 100% in compression.**
+3. **Positive Side `M6` Safety Lock — 5-Second Quick-Release Mode:**
+   A blind `45°` teardrop pocket engages the existing brass `M6×1.0` thumbscrew positively (facing `+Y`, 100% clear of the `-Y` motorized Az drive pod!). Light antennas (`137 MHz` V-dipole, action cams) drop on and lock in 5 seconds with zero tools.
+
+| Feature | Legacy `v2.1` (With Y-Fork) | **New `v3.0 Direct-Hub Triple-Lock`** |
+| :--- | :---: | :---: |
+| **Y-Fork Required?** | Yes (`45.6°` flared lugs) | **No — removed completely!** |
+| **Top Deck Offset from Tripod Center** | `74 mm` offset / `+163 mm` height | **`0.0 mm` concentric / `+26 mm` height (`-137 mm`!)** |
+| **Azimuth Torque Lock** | Two M8 pivots in cast fork | **6-face Tri-Wing valley wedges + `M10` clamp + blind `M6`** |
+| **Motorized Mount Interface (`04_az_base_housing`)** | Requires extra `01_base_adapter_meade_v2.stl` | **Direct `6× M8` (`Ø136 BCD`) + centering ring — ZERO extra adapter!** |
+| **Deck Mounting Points** | `12× M5` + `1× 1/4"-20` + `1×` NOAA | **`35` total: `6× M8`, `16× M5`, `4× M6` (`80×80`), NOAA `35 mm` + zip/coax slots, `2× 1/4"-20`, center `M10` / `1/4"-20`** |
+| **Supports Required (Ender 3)** | Touching buildplate | **ZERO SUPPORTS (`0`) on all 6 STLs!** |
+| **Exact `manifold3d` Collision Audit** | Calibrated empirically | **`14 / 14 = 0.000 mm³` (incl. `04_az_base_housing` & `05_az_drive_pod`)** |
+
+---
+
+## `v3.0` CAD Renders, Section Cut & Exploded Assembly
+
+| Full Tripod + `v3.0` Universal Base | Internal Triple-Lock Cross-Section |
 | :---: | :---: |
-| ![Full Tripod with Universal Adapter](media/renders/hero_tripod_universal_iso.png) | ![Side Elevation Level Alignment](media/renders/hero_tripod_side_level.png) |
+| ![v3.0 Tripod Universal ISO](media/renders/hero_v3_tripod_universal_iso.png) | ![v3.0 Cutaway Section](media/renders/v3_direct_hub_cutaway.png) |
 
-| 137 MHz NOAA / METEOR V-Dipole Field Setup | Phase 2/3 Motorized 2-Axis Az/El Concept |
+| Exploded Triple-Lock Stack | Underside Hex Pockets & 4 Symmetric Gussets |
 | :---: | :---: |
-| ![Tripod with NOAA 137 MHz V-Dipole](media/renders/hero_tripod_noaa_setup.png) | ![Tripod with Motorized 2-Axis GoTo Head](media/renders/hero_tripod_motorized_concept.png) |
+| ![v3.0 Exploded](media/renders/v3_direct_hub_exploded.png) | ![v3.0 Underside](media/renders/v3_direct_hub_underside.png) |
 
-| Y-Fork Zero-Play Engagement Close-Up | Underside Nut Traps & Tapered Lugs |
+| `137 MHz` NOAA / METEOR V-Dipole Field Setup | Direct Concentric `6× M8` Motorized Az/El Concept |
 | :---: | :---: |
-| ![Adapter Close-Up on Y-Fork](media/renders/adapter_v2_closeup_iso.png) | ![Adapter Underside Features](media/renders/adapter_v2_bottom_features.png) |
+| ![v3.0 NOAA Setup](media/renders/hero_v3_tripod_noaa.png) | ![v3.0 Motorized Concept](media/renders/hero_v3_tripod_motorized.png) |
 
 ### Interactive GitHub 3D Previews (`.stl`)
-Click any file below to inspect it directly in GitHub's built-in 3D viewer, or open the **[Full Interactive Three.js Viewer](https://chrishack13.github.io/meade-infinity70-modular-mount/)**:
-- [`stl/showcase/meade_infinity70_tripod_only.stl`](stl/showcase/meade_infinity70_tripod_only.stl) — Full Meade Infinity 70 aluminum tripod & cast Y-fork model
-- [`stl/showcase/meade_infinity70_tripod_with_adapter.stl`](stl/showcase/meade_infinity70_tripod_with_adapter.stl) — Full tripod fitted with the v2.1 Universal Level Adapter
-- [`stl/showcase/meade_infinity70_tripod_motorized_concept.stl`](stl/showcase/meade_infinity70_tripod_motorized_concept.stl) — Full tripod + v2.1 adapter + 2-axis stepper Az/El GoTo head + refractor OTA
+- [`stl/showcase/meade_infinity70_v3_direct_hub_tripod.stl`](stl/showcase/meade_infinity70_v3_direct_hub_tripod.stl) — Full Y-fork-free tripod + `v3.0 Direct-Hub Triple-Lock` base
+- [`stl/showcase/meade_infinity70_tripod_with_adapter.stl`](stl/showcase/meade_infinity70_tripod_with_adapter.stl) — Legacy `v2.1` Y-fork tripod + level adapter
+- [`stl/showcase/meade_infinity70_tripod_motorized_concept.stl`](stl/showcase/meade_infinity70_tripod_motorized_concept.stl) — Legacy `v2.1` motorized concept
 
 ---
 
-## Field-Proven Coastal Deployment (`137.9 MHz` METEOR-M2-4)
+## Printable Parts (`stl/v3/` — **ZERO Supports, Flat on `Z = 0`**)
 
-The printed `v2.1` mount was field-tested outdoors on the **Gulf of Patras shoreline** holding a horizontal `120°` V-dipole during an `84.6°` overhead **METEOR-M2-4 LRPT** pass in coastal rain — achieving **`16.13 dB` Peak Demod SNR** and **`99.79%` post-acquisition CCSDS CADU frame lock**.
+> **Πλήρης Ελληνικός & Αγγλικός οδηγός εκτύπωσης, αγορών βιδάδικου (DIN) & συναρμολόγησης:** **[`docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md`](docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md)**
 
-> **Explore the full satellite capture, `8.36 GB` baseband analysis & live orbital pass replay:** [**`Chrishack13/meteor-m2-4-coastal-lrpt-capture`**](https://github.com/Chrishack13/meteor-m2-4-coastal-lrpt-capture) ([Interactive Pass Replay](https://chrishack13.github.io/meteor-m2-4-coastal-lrpt-capture/))
+| # | File | Dimensions (`mm`) | Est. PETG | Purpose |
+| :---: | :--- | :---: | :---: | :--- |
+| **1** | [`1_v3_fit_test_spider_gauge.stl`](stl/v3/1_v3_fit_test_spider_gauge.stl) | `52 × 46 × 51` | ~`33 g` | **PRINT FIRST!** Tests `Ø22.15` pilot, `Ø32.1` collar, 3 valley wedges & blind `M6` alignment |
+| **2** | [`2_v3_direct_hub_universal_base.stl`](stl/v3/2_v3_direct_hub_universal_base.stl) | `162 × 162 × 72` | ~`252 g` | **Flagship `Ø162×14 mm` Universal Base** (`35` holes/slots, captive `M8` & `1/4"-20` traps) |
+| **3** | [`3_v3_bottom_clamp_plug.stl`](stl/v3/3_v3_bottom_clamp_plug.stl) | `32 × 32 × 13.5` | ~`5 g` | Bottom centering plug with recessed `Ø30.5 mm` `DIN 9021 M10` fender washer pocket |
+| **4** | [`4_v3_m10_star_knob.stl`](stl/v3/4_v3_m10_star_knob.stl) | `51 × 52 × 17` | ~`21 g` | Ergonomic 5-lobe hand knob with captive `17.3 mm` AF `M10` hex nut trap |
+| **5** | [`5_v3_az_centering_ring.stl`](stl/v3/5_v3_az_centering_ring.stl) | `22 × 22 × 5.0` | ~`1 g` | Drop-in dowel ring centering `04_az_base_housing` above the recessed `M10` head |
+| **6** | [`6_v3_center_q20_adapter_plug.stl`](stl/v3/6_v3_center_q20_adapter_plug.stl) | `22 × 22 × 9.8` | ~`3 g` | Drop-in center `1/4"-20` hex-nut puck for Quick-Release Mode (no `M10` bolt) |
 
-| Meade Infinity 70 + 3D-Printed Adapter & 120° V-Dipole | Portable Coastal Ground Station (RTL-SDR Blog V4 + SatDump) |
+### Recommended Slicer Settings (PETG, `0.4 mm` nozzle)
+- `0.20 mm` layer height, **`5` walls (`2.0 mm`)**, `5` top/bottom layers, **`45% Gyroid`** infill, **Supports: `OFF`**.
+- *(One `0.20 mm` sacrificial 1-layer bridge sits at the bottom of the `Ø22.4` center counterbore on `#2` so the `M10` bore prints flawlessly upside-down — push it through with the `M10` bolt tip.)*
+
+### Quick Hardware Summary (Full DIN Guide in [`docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md`](docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md))
+- **Triple-Lock Core:** `1× M10 × 100 mm DIN 933` (Grade `8.8`!), `1× DIN 125 M10` washer, `1× DIN 9021 M10` fender washer, `1× DIN 934` (+`DIN 985` spare) `M10` hex nut
+- **Direct Motorized Mount (`04_az_base_housing`):** `6× M8 × 30 mm DIN 912 A2-70` + `6× M8 DIN 934` captive nuts *(skip `01_base_adapter_meade_v2.stl`!)*
+- **NOAA / Accessories:** `2× M4×20–25` (or zip ties), `M5×20–25`, `4× M6×25` (`80×80` grid), `1/4"-20` nuts
+
+---
+
+## Verified Caliper Measurements & Structural Audit
+
+All cast hub dimensions were measured directly on the physical Meade Infinity 70 spider hub (15 photos + video) and verified programmatically via [`scripts/verify_v3_direct_hub.py`](scripts/verify_v3_direct_hub.py):
+
+| Feature | Caliper Value | CAD Parameter (`v3.0`) | Notes |
+| :--- | :---: | :---: | :--- |
+| **Central through-bore ID** | `22.4 mm` | `pilot_od = 22.15` | `0.125 mm`/side slip fit (stock plug was `21.9 mm` = `0.5 mm` play!) |
+| **Upper turret OD** | `31.7 mm` | `collar_id = 32.10` | `0.20 mm`/side fit; machined top rim = `Z = 0.0` axial datum |
+| **Total cast hub height** | `55.3 mm` | `pilot_len = 46.0` | Leaves **`3.80 mm` crush gap** above bottom plug pilot |
+| **Side `M6×1.0` minor ID / depth** | `5.2 mm` / `-8.7` top | `hub_m6_center_z = -11.3` | Blind `45°` teardrop pocket engages existing brass thumbscrew |
+| **3× cast radial arms (`120°`)** | `25.0 mm` W × `32.3 mm` L | `arm_clear_top = 25.15` | Tapers `25.45 → 25.15 mm` for zero-play 6-face valley wedge lock |
+
+### Automated Verification Results (`scripts/verify_v3_direct_hub.py`)
+- **Mesh Watertightness:** `6 / 6` printable STLs `watertight = True`, flat on `Z = 0.00`, fits `≤ 162 × 162 × 72 mm`.
+- **Exact `manifold3d` Volumetric Collisions:** **`14 / 14 = 0.000 mm³`** (cast hub, `Ø32` M6 knob, bottom plug, star knob, centering ring, **`04_az_base_housing.stl`**, and **`05_az_drive_pod.stl`**).
+- **2D Deck Clearances (`35` holes/slots):** Min bore-to-bore wall **`6.10 mm`**, min nut/washer gap **`2.15 mm`**, min outer rim wall **`8.75 mm`**, min gusset-to-nut clearance **`2.77 mm`**.
+- **Closed-Form Structural Safety Factors (Conservative PETG bounds):**
+  - **Valley wedge @ `25 N·m`:** `406.5 N/face` → bearing `2.90 MPa` (**FoS `15.5×`**), interlayer shear `4.98 MPa` (**FoS `3.6×`**) *(vs `2,232 N` point load on legacy single M6 screw!)*
+  - **`M10` Grade `8.8` tie-rod (`8 kN` clamp + `40 N·m` gust):** proof `33.6 kN` (**FoS `3.1×`**)
+  - **`Ø31.7 mm` turret rim compression:** `20.2 MPa` (**FoS `2.7×`**, 100% compressive)
+
+---
+
+## Companion Projects & Field Capture
+
+- **[`Chrishack13/motorized-azel-heavy-mount`](https://github.com/Chrishack13/motorized-azel-heavy-mount)** — Heavy-duty `66.0:1` dual-stage belt Az/El GoTo tracker (`4× 30205` tapered roller bearings, `ESP32-S3 + TMC2209 + AS5600`) that now bolts **directly** onto this `v3.0 Direct-Hub` base via `6× M8×30`! *(Note: respect the Meade tripod's ~`5 kg` wind/weight limit — use the Heavy Pier for a `1.0 m` dish!)*
+- **[`Chrishack13/meteor-m2-4-coastal-lrpt-capture`](https://github.com/Chrishack13/meteor-m2-4-coastal-lrpt-capture)** — Outdoor Gulf of Patras `137.9 MHz` **METEOR-M2-4 LRPT** capture (`16.13 dB` Peak SNR, `99.79%` CADU lock) recorded on the Meade Infinity 70 tripod!
+
+| Meade Infinity 70 + 3D-Printed Mount & `120°` V-Dipole | Portable Coastal Ground Station |
 | :---: | :---: |
 | ![Meade Infinity 70 Tripod & V-Dipole on Gulf of Patras Beach](media/field/beach_tripod_vdipole_gulf_of_patras.jpg) | ![Full Portable Beach Station Setup](media/field/beach_station_full_deployment.jpg) |
 
 ---
 
-## System Architecture & Project Roadmap
+## Legacy `v2.1` (If Keeping the Stock Y-Fork)
 
-```mermaid
-flowchart TB
-    T["Meade Infinity 70 Tripod &amp; Cast Y-Fork (45.6° Flared U-Notches)"] --> A["Phase 1 (Complete): v2.1 Zero-Play Level Adapter (0.0° Deck, 1/4-20 + 12x M5 + 35 mm NOAA)"]
-    A --> N["Quick Field Rig: Single-Side 137 MHz NOAA/METEOR V-Dipole Mount"]
-    A --> P2["Phase 2 (Planned): Modular Payload Rails &amp; Saddles (Vixen Dovetail, Mast Clamps, Dish Brackets)"]
-    A --> P3["Phase 3 (Planned): Motorized 2-Axis Az/El GoTo Base (Slewing Ring + Dual NEMA 17 + TMC2209 + ESP32/STM32)"]
-    P3 --> P2
-    P2 --> OPT["Optical Telescopes &amp; Astro Cameras"]
-    P2 --> RF["Directional RF / Yagi / QFH / Helical Antennas"]
-    P2 --> DISH["Parabolic Satellite Dishes (L-Band 1.7 GHz HRPT / S-Band / SDR)"]
-    P3 --> P4["Phase 4 (Planned): Closed-Loop Tracking (Hamlib rotctld / MeteorTrack / Gpredict / SatDump / LX200 / Stellarium)"]
-```
+If you still have the cast Y-fork installed on your Meade Infinity 70 tripod, all calibrated `v2.1` (`45.6°` 3D-tapered flared lugs) files remain intact in [`cad/meade_infinity70_adapter_v2.scad`](cad/meade_infinity70_adapter_v2.scad) and [`stl/v2/`](stl/v2):
+- [`stl/v2/1_fit_test_fast_v2.stl`](stl/v2/1_fit_test_fast_v2.stl) (~13 g fast test)
+- [`stl/v2/2_noaa_137mhz_single_side_mount.stl`](stl/v2/2_noaa_137mhz_single_side_mount.stl) (~39 g single-side NOAA V-dipole mount)
+- [`stl/v2/3_full_universal_adapter_v2.stl`](stl/v2/3_full_universal_adapter_v2.stl) (~190 g dual-arm `128×104` level platform)
 
-### Roadmap Phases
-
-1. **Phase 1 — Mechanical Foundation (`v2.1` — Complete & Verified)**
-   - Zero-play `45.6°` 3D-tapered flared lugs locking into the Meade Infinity 70 Y-fork.
-   - `128 × 104 × 10 mm` level platform (`1/4"-20` + hex nut trap, `12× M5` grid, `35.0 mm` NOAA holes).
-   - Lightweight single-side `137 MHz` NOAA/METEOR V-dipole quick mount + ultra-fast fit-test gauge.
-2. **Phase 2 — Modular Payload Rails & Quick-Release Ecosystem (Planned)**
-   - Bolt-on **Vixen / Arca-Swiss dovetail saddles**, mast/boom clamps, and counterbalanced dish yokes matching the `12× M5` grid.
-   - Seamless payload swapping between **other optical telescopes**, **Yagi/QFH/helical SDR antennas**, and **offset/prime-focus parabolic dishes**.
-3. **Phase 3 — Motorized 2-Axis Azimuth & Elevation Stepper Mount (Planned)**
-   - Bolt-on **slewing-ring azimuth turntable** + **dual-cheek elevation yoke** mounted directly onto the v2.1 universal platform.
-   - **Dual NEMA 17 stepper motors** driven by **TMC2209 silent microstepping drivers**, high-reduction belt/gear drive, homing limit switches / **AS5600 magnetic encoders**, and an **ESP32 / STM32** motion controller.
-4. **Phase 4 — Autonomous Satellite & Astronomical Tracking (Planned)**
-   - **Satellite & RF Tracking:** Standard **Hamlib `rotctld`** (`EasyComm II` / `GS-232B`) interface for real-time LEO/MEO pass tracking with [**MeteorTrack**](https://github.com/Chrishack13/MeteorTrack), **Gpredict**, and **SatDump**.
-   - **Telescope GoTo:** **LX200 / OnStep / ASCOM / Stellarium** protocol support for automated astronomical slewing and tracking.
-
----
-
-## Measured Geometry & Real-World Calibration Log
-
-Every tolerance in [`cad/meade_infinity70_adapter_v2.scad`](cad/meade_infinity70_adapter_v2.scad) was measured directly on the physical Meade Infinity 70 tripod with digital calipers and iteratively calibrated across physical Ender 3 V2 PLA test prints, video frame analysis, a physical spirit level, and a digital inclinometer.
-
-### Measured Meade Infinity 70 Y-Fork Dimensions
-
-| Feature | Caliper / Empirical Value | CAD Parameter (`v2.1`) | Notes |
-|---|---|---|---|
-| **Notch floor-to-floor span** | `107.3 mm` | `fork_floor_span = 107.3` | Outer lug span set to `106.90 mm` (`-0.40 mm`) |
-| **Circular fork boss thickness** | `13.7 mm` | `boss_thickness = 13.7` | Outer back wall behind floor = `3.5 mm` |
-| **Notch pocket depth** | `10.2 mm` | `notch_depth = 10.2` | `13.7 - 3.5 = 10.2 mm` |
-| **Inner gap between fork bosses** | `86.9 mm` | `fork_inner_gap = 86.9` | Cross-bridge width = `85.50 mm` (`-1.40 mm`) |
-| **U-notch root width (`r = 0`)** | `16.0 mm` | `notch_width_root = 16.0` | Semicircle at pivot bolt center |
-| **U-notch flared mouth (`r ≈ 13 mm`)** | `16.7 mm` | `lug_flare_tip_deg = 1.50°`, `lug_flare_base_deg = 1.85°` | Cast aluminum draft flare |
-| **Fork pivot bolt bore** | `8.65 mm` | `bolt_hole_diam = 8.4` | Prints ~`8.15 mm` on Ender 3 V2 for snug M8 slip fit |
-| **Calibrated U-notch pitch angle** | **`45.6°`** | `notch_angle_deg = 45.6` | Brings top deck to `0.0°` parallel to tripod base |
-
-### Engineering Iteration History (`v1` → `v2.0` → `v2.1`)
-
-1. **`v1` Baseline (`40.5°`, parallel `15.75 mm` lug):**
-   - Test print fit smoothly into the fork arm, but empirical measurement revealed two issues:
-     1. Rotational play between **`-1.8°` and `-5.8°`** (**`4.0°` wobble**, midpoint `-3.8°`) caused by the die-cast U-notch flaring from `16.0 mm` at the root to `16.7 mm` at the mouth.
-     2. Nominal pitch angle of `40.5°` left the platform tilted forward (`40.5° + 3.8° = 44.3°` true angle).
-2. **`v2.0` 3D-Tapered Flared Wedge (`44.3°`):**
-   - Replaced the straight `15.75 mm` lug with a **3D-tapered flared wedge** (`15.80 mm / 1.50°` at the floor tip → `15.96 mm / 1.85°` at the inner boss face) and tightened the M8 bore (`8.5 → 8.4 mm`).
-   - Physical re-test eliminated **~99.5% of rotational play** before tightening, locking completely solid once the M8 nut was snugged.
-   - Spirit-level + inclinometer measurement on the mounted `44.3°` print showed `Y = -1.7°` against the tripod's own base reference of `Y = -0.4°` → net adapter pitch error **`-1.3°`**.
-3. **`v2.1` Final Calibrated Release (`45.6°`):**
-   - Updated `notch_angle_deg = 44.3 + 1.3 = 45.6°`, bringing the mounting deck dead parallel (`0.0°`) to the tripod base.
-
-| Cast U-Notch Flare Analysis | v2.0 → v2.1 Inclinometer Calibration Delta |
+| Cast U-Notch Flare Analysis (`v2.1`) | `v2.0 → v2.1` Inclinometer Calibration |
 | :---: | :---: |
 | ![U-Notch Flare Angle Overlay](media/calibration/flare_angle_analysis.png) | ![v2 Inclinometer Calibration](media/calibration/v2_inclinometer_calibration.jpg) |
 
 ---
 
-## Printable Parts (`v2.1`), Hardware & Slicer Settings
-
-All files in [`stl/v2/`](stl/v2) are already oriented **upside-down flat on `Z = 0`** for clean, reliable FDM printing.
-
-| File | Purpose | Dimensions (`mm`) | Est. PLA | Key Features |
-|---|---|---|---|---|
-| [`1_fit_test_fast_v2.stl`](stl/v2/1_fit_test_fast_v2.stl) | Fast single-arm fit & level check | `18 × 48.5 × 37.5` | ~13 g | ~62% less PLA than v1; 25–30 min print to verify lug & `45.6°` level |
-| [`2_noaa_137mhz_single_side_mount.stl`](stl/v2/2_noaa_137mhz_single_side_mount.stl) | Single-arm **NOAA 137 MHz V-Dipole** mount | `56 × 79 × 41` | ~39 g | Exact `35.0 mm` (`Ø4.4 mm`) holes, zip-tie return slots, coax relief slots, self-supporting pass-through tunnel |
-| [`3_full_universal_adapter_v2.stl`](stl/v2/3_full_universal_adapter_v2.stl) | **Full Dual-Arm Universal Platform** | `128 × 104 × 45` | ~190 g | Bridges both Y-fork arms; central `1/4"-20` + hex trap, `12× M5` grid, integrated `35.0 mm` NOAA holes & zip-tie slots |
-
-### Mounting the NOAA 137 MHz V-Dipole (`2_noaa_137mhz_single_side_mount.stl`)
-1. Bolt the single-side mount onto the **right (`+X`) fork arm** (the arm without the altitude slow-motion rod) using an **M8 bolt** + captive M8 hex nut in the pocket (or washer + external M8 nut).
-2. Seat the NOAA 137 MHz V-dipole bracket flat on top with the semi-circular flange facing rearward (over the tripod center of mass) and the coax exit facing forward.
-3. Align the bracket's twin `Ø4.0 mm` holes with the mount's `35.0 mm` (`Ø4.4 mm`) holes — both exit into **100% unobstructed open air** underneath.
-4. Secure with either **2× M4 bolts + nuts** or **2× zip ties** routed down through the holes, under the plate, back up through the front return slots outside the curved flange, and locked across the top (plus optional 3rd zip tie / coax strain relief via the forward slots or underside pass-through tunnel).
-
-### Recommended Cura / PrusaSlicer Settings (Ender 3 V2 / PLA)
-- **Orientation:** As exported (top plate flat on build plate at `Z = 0`).
-- **Quick Fit-Test (`1_fit_test_fast_v2.stl`):** `0.24–0.28 mm` layer height, `3` walls, `15–20%` infill, **Supports: Touching Buildplate** (`55°` overhang).
-- **Functional Mounts (`2_noaa_...` & `3_full_...`):**
-  - Layer Height: `0.20 mm`
-  - Wall Line Count: `4–5` walls (`1.6–2.0 mm`)
-  - Top / Bottom Layers: `5`
-  - Infill: `35–40%` **Gyroid** or **Cubic**
-  - Supports: **Touching Buildplate only** (supports only the outer flared lug overhang — the captive M8 nut pockets, `1/4"-20` hex recess, and zip-tie tunnel are 100% self-supporting).
-
----
-
-## Rebuilding & Customizing via OpenSCAD
-
-Edit any parameter at the top of [`cad/meade_infinity70_adapter_v2.scad`](cad/meade_infinity70_adapter_v2.scad) (e.g., `notch_angle_deg`, `lug_width_tip`, `plate_width`, `bolt_hole_diam`) and regenerate the printable STLs from PowerShell:
+## Rebuilding & Verifying Assets
 
 ```powershell
-& 'C:\Program Files (x86)\OpenSCAD\openscad.com' --export-format binstl -o stl/v2/1_fit_test_fast_v2.stl -D 'part="fit_test_fast"' -D 'print_orientation=true' cad/meade_infinity70_adapter_v2.scad
-& 'C:\Program Files (x86)\OpenSCAD\openscad.com' --export-format binstl -o stl/v2/2_noaa_137mhz_single_side_mount.stl -D 'part="noaa_single"' -D 'print_orientation=true' cad/meade_infinity70_adapter_v2.scad
-& 'C:\Program Files (x86)\OpenSCAD\openscad.com' --export-format binstl -o stl/v2/3_full_universal_adapter_v2.stl -D 'part="adapter"' -D 'print_orientation=true' cad/meade_infinity70_adapter_v2.scad
-```
+# Export all 6 stl/v3/*.stl, run 14 manifold3d boolean checks + 2D clearances + PNG renders:
+python scripts/verify_v3_direct_hub.py
 
-To regenerate all showcase tripod assemblies, web viewer STLs (`docs/models/*.stl`), and high-resolution renders (`media/renders/*.png`), run:
-
-```powershell
+# Rebuild v3.0 showcase STLs, docs/models/v3_*.stl, hero renders & showcase banner:
 python scripts/build_assets.py
 ```
 
@@ -181,30 +147,27 @@ python scripts/build_assets.py
 ```text
 meade-infinity70-modular-mount/
 ├── cad/
-│   ├── meade_infinity70_adapter_v2.scad         # Canonical v2.1 parametric OpenSCAD design
-│   ├── meade_infinity70_tripod_showcase.scad    # Full tripod + payloads + motorized Az/El showcase
-│   └── legacy/
-│       └── meade_infinity70_adapter_v1.scad     # Initial v1 prototype (40.5°, straight lug)
+│   ├── meade_infinity70_direct_hub_v3.scad      # Canonical v3.0 Direct-Hub Triple-Lock CAD
+│   ├── meade_infinity70_adapter_v2.scad         # Legacy v2.1 Y-fork adapter (45.6°)
+│   ├── meade_infinity70_tripod_showcase.scad    # Full v3.0 + v2.1 tripod showcase assemblies
+│   └── legacy/meade_infinity70_adapter_v1.scad  # Archived v1 prototype
 ├── stl/
-│   ├── v2/                                      # Print-ready v2.1 STLs (Z=0 upside-down)
-│   ├── showcase/                                # Full-tripod assembly STLs for 3D preview
-│   └── legacy/                                  # Archived v1 prototype STLs
-├── docs/                                        # GitHub Pages interactive Three.js 3D showcase
-│   ├── index.html
-│   └── models/                                  # Modular PBR sub-mesh STLs
-├── media/
-│   ├── renders/                                 # High-resolution CAD renders & banner
-│   ├── field/                                   # Outdoor coastal deployment photos (Gulf of Patras)
-│   └── calibration/                             # U-notch flare overlay & digital inclinometer delta
+│   ├── v3/                                      # 6 zero-support print-ready v3.0 STLs (Z=0)
+│   ├── v2/                                      # Legacy v2.1 Y-fork STLs
+│   ├── showcase/                                # Full-tripod assembly STLs for GitHub 3D preview
+│   └── legacy/                                  # Archived v1 STLs
+├── docs/
+│   ├── V3_SHOPPING_AND_ASSEMBLY_GUIDE.md        # Complete Greek/English print, DIN & build guide
+│   ├── index.html                               # GitHub Pages interactive Three.js 3D viewer
+│   └── models/                                  # Modular PBR sub-mesh STLs (v3 + legacy v2.1)
+├── media/                                       # Renders, field photos & calibration images
 ├── scripts/
-│   └── build_assets.py                          # Reproducible OpenSCAD + Pillow asset pipeline
+│   ├── verify_v3_direct_hub.py                  # Automated STL, manifold3d, clearance & FoS audit
+│   └── build_assets.py                          # Reproducible showcase & banner pipeline
 ├── LICENSE
 └── README.md
 ```
 
----
+## License & Attribution
 
-## Attribution & License
-
-- **Project CAD, Documentation & 3D Showcase:** Released under the [MIT License](LICENSE) — Copyright (c) 2026 Christos (`Chrishack13`).
-- **Compatible External Antenna Bracket:** Designed to mate cleanly (`35.0 mm` hole spacing, `Ø4.0 mm` bores) with the community [137 MHz NOAA V-Dipole Antenna Bracket (Thingiverse #4439090)](https://www.thingiverse.com/thing:4439090) by `fiorucci` (CC-BY; external STL not redistributed in this repository).
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Christos (`Chrishack13`). Compatible (`35.0 mm` hole spacing, `Ø4.0 mm` bores) with the community [137 MHz NOAA V-Dipole Antenna Bracket (Thingiverse #4439090)](https://www.thingiverse.com/thing:4439090) by `fiorucci` (CC-BY; external STL not redistributed).

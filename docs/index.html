@@ -229,8 +229,8 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <div>
-        <h1>Meade Infinity 70 — Modular Tripod &amp; Az/El Mount</h1>
-        <p>45.6&deg; Calibrated Zero-Play Adapter &bull; 137 MHz NOAA &bull; Telescopes &amp; Dishes</p>
+        <h1>Meade Infinity 70 — v3.0 Direct-Hub &amp; Az/El Platform</h1>
+        <p>Y-Fork Removed &bull; Triple-Lock &Oslash;162 mm Base &bull; 137 MHz NOAA &bull; Direct 6&times;M8 Motorized</p>
       </div>
     </div>
     <div class="top-actions">
@@ -241,34 +241,50 @@
   </div>
 
   <aside class="panel">
-    <div class="sec-title">Configuration</div>
+    <div class="sec-title">v3.0 Direct-Hub (No Y-Fork — Recommended)</div>
     <div class="preset-list">
-      <button class="preset-btn active" data-preset="universal">
-        <div class="preset-name">Full Tripod + Universal Adapter <span class="tag tag-v2">v2.1</span></div>
-        <div class="preset-sub">128&times;104 mm level platform (1/4&quot;-20 + 12&times; M5 + NOAA)</div>
+      <button class="preset-btn active" data-preset="v3_universal">
+        <div class="preset-name">Direct-Hub Triple-Lock <span class="tag tag-v2">v3.0</span></div>
+        <div class="preset-sub">&Oslash;162 mm deck (6&times;M8, 16&times;M5, 4&times;M6, NOAA, 2&times;1/4&quot;-20)</div>
+      </button>
+      <button class="preset-btn" data-preset="v3_noaa">
+        <div class="preset-name">v3.0 + NOAA 137 MHz V-Dipole <span class="tag tag-v2">v3.0</span></div>
+        <div class="preset-sub">Direct 35.0 mm mount + 5-sec M6 Quick-Release</div>
+      </button>
+      <button class="preset-btn" data-preset="v3_closeup">
+        <div class="preset-name">Triple-Lock Close-Up (Z-Explode) <span class="tag tag-v2">v3.0</span></div>
+        <div class="preset-sub">Inspect M10 tie-rod, valley wedges &amp; M6 lock pocket</div>
+      </button>
+      <button class="preset-btn" data-preset="v3_motorized_telescope">
+        <div class="preset-name">v3.0 + Motorized Az/El + Telescope <span class="tag tag-road">Az/El</span></div>
+        <div class="preset-sub">Direct 6&times;M8 concentric mount + refractor OTA</div>
+      </button>
+      <button class="preset-btn" data-preset="v3_motorized_dish">
+        <div class="preset-name">v3.0 + Motorized Az/El + Dish <span class="tag tag-road">Az/El</span></div>
+        <div class="preset-sub">Direct 6&times;M8 concentric mount + L/S-band dish</div>
+      </button>
+    </div>
+
+    <div class="sec-title">Legacy v2.1 (With Y-Fork)</div>
+    <div class="preset-list">
+      <button class="preset-btn" data-preset="universal">
+        <div class="preset-name">Y-Fork Universal Adapter <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-sub">128&times;104 mm level platform (45.6&deg; flared lugs)</div>
       </button>
       <button class="preset-btn" data-preset="noaa">
-        <div class="preset-name">Tripod + NOAA 137 MHz V-Dipole <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-name">Y-Fork NOAA Single-Side <span class="tag tag-v2">v2.1</span></div>
         <div class="preset-sub">Single-side quick mount + 534 mm V-dipole rods</div>
       </button>
       <button class="preset-btn" data-preset="closeup">
-        <div class="preset-name">Adapter Close-Up (Y-Fork Fit) <span class="tag tag-v2">v2.1</span></div>
+        <div class="preset-name">Y-Fork Close-Up <span class="tag tag-v2">v2.1</span></div>
         <div class="preset-sub">Inspect 3D-tapered 45.6&deg; flared lugs &amp; M8 traps</div>
-      </button>
-      <button class="preset-btn" data-preset="motorized_telescope">
-        <div class="preset-name">2-Axis Stepper + Telescope <span class="tag tag-road">Phase 2/3</span></div>
-        <div class="preset-sub">NEMA 17 Az/El GoTo head + Vixen refractor OTA</div>
-      </button>
-      <button class="preset-btn" data-preset="motorized_dish">
-        <div class="preset-name">2-Axis Stepper + Parabolic Dish <span class="tag tag-road">Phase 2/3</span></div>
-        <div class="preset-sub">Swappable L/S-band satellite dish on same saddle</div>
       </button>
     </div>
 
     <div id="explode-box" class="control-box" style="display:none;">
       <div class="slider-row">
         <div class="slider-head">
-          <span>Exploded Insertion Along 45.6&deg; Notch</span>
+          <span id="explode-label">Exploded Separation</span>
           <span class="slider-val" id="explode-val">0 mm</span>
         </div>
         <input type="range" id="explode-slider" min="0" max="60" value="0" step="1" />
@@ -311,7 +327,32 @@
       <strong>Hardware:</strong> M8 pivot bolts + captive hex nut traps
     </div>
 
-    <div class="sec-title">Printable v2.1 STLs (Z=0 Ready)</div>
+    <div class="sec-title">Printable v3.0 STLs (Z=0, 0 Supports!)</div>
+    <div class="dl-list">
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/1_v3_fit_test_spider_gauge.stl" download="1_v3_fit_test_spider_gauge.stl">
+        <span>1. Fit-Test Spider Gauge (~33 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/2_v3_direct_hub_universal_base.stl" download="2_v3_direct_hub_universal_base.stl">
+        <span>2. Direct-Hub Universal Base (~252 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/3_v3_bottom_clamp_plug.stl" download="3_v3_bottom_clamp_plug.stl">
+        <span>3. Bottom Clamp Plug (~5 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/4_v3_m10_star_knob.stl" download="4_v3_m10_star_knob.stl">
+        <span>4. M10 5-Lobe Star Knob (~21 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/5_v3_az_centering_ring.stl" download="5_v3_az_centering_ring.stl">
+        <span>5. Az Centering Ring (~1 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v3/6_v3_center_q20_adapter_plug.stl" download="6_v3_center_q20_adapter_plug.stl">
+        <span>6. Center 1/4&quot;-20 Plug (~3 g)</span><span>STL &darr;</span>
+      </a>
+      <a class="dl-item" href="https://github.com/Chrishack13/meade-infinity70-modular-mount/blob/main/docs/V3_SHOPPING_AND_ASSEMBLY_GUIDE.md" target="_blank" rel="noopener">
+        <span>Hardware &amp; Print Guide (GR/EN)</span><span>DOC &rarr;</span>
+      </a>
+    </div>
+
+    <div class="sec-title">Legacy v2.1 Y-Fork STLs</div>
     <div class="dl-list">
       <a class="dl-item" href="https://raw.githubusercontent.com/Chrishack13/meade-infinity70-modular-mount/main/stl/v2/1_fit_test_fast_v2.stl" download="1_fit_test_fast_v2.stl">
         <span>1. Fast Fit-Test Gauge (~13 g)</span><span>STL &darr;</span>
@@ -387,9 +428,12 @@
     scene.add(worldRoot);
 
     // Articulated motorized pivot hierarchy (in OpenSCAD coords inside worldRoot)
+    const motorizedGroup = new THREE.Group();
+    worldRoot.add(motorizedGroup);
+
     const turretPivot = new THREE.Group();
     turretPivot.position.set(0, -8, 58);
-    worldRoot.add(turretPivot);
+    motorizedGroup.add(turretPivot);
 
     const elPivot = new THREE.Group();
     elPivot.position.set(0, 0, 90);
@@ -411,13 +455,18 @@
     const loader = new STLLoader();
     const parts = {};
     const specs = [
+      { key: 'v3TripodAlu', file: 'models/v3_tripod_aluminum.stl', mat: mats.aluminum, parent: worldRoot },
+      { key: 'v3TripodBlack', file: 'models/v3_tripod_black.stl', mat: mats.castBlack, parent: worldRoot },
+      { key: 'v3UniversalBase', file: 'models/v3_universal_base.stl', mat: mats.plaBlue, parent: worldRoot },
+      { key: 'v3BottomHw', file: 'models/v3_bottom_hardware.stl', mat: mats.steel, parent: worldRoot },
+      { key: 'v3NoaaPayload', file: 'models/v3_noaa_vdipole.stl', mat: mats.gold, parent: worldRoot },
       { key: 'tripodAlu', file: 'models/tripod_aluminum.stl', mat: mats.aluminum, parent: worldRoot },
       { key: 'tripodBlack', file: 'models/tripod_black.stl', mat: mats.castBlack, parent: worldRoot },
       { key: 'adapterUniversal', file: 'models/adapter_universal_v2.stl', mat: mats.plaBlue, parent: worldRoot },
       { key: 'adapterNoaa', file: 'models/adapter_noaa_single_v2.stl', mat: mats.plaCyan, parent: worldRoot },
       { key: 'bolts', file: 'models/hardware_bolts.stl', mat: mats.steel, parent: worldRoot },
       { key: 'noaaPayload', file: 'models/payload_noaa_vdipole.stl', mat: mats.gold, parent: worldRoot },
-      { key: 'azBase', file: 'models/motorized_az_base.stl', mat: mats.stepper, parent: worldRoot },
+      { key: 'azBase', file: 'models/motorized_az_base.stl', mat: mats.stepper, parent: motorizedGroup },
       { key: 'azTurret', file: 'models/motorized_az_turret.stl', mat: mats.castBlack, parent: turretPivot },
       { key: 'elSaddle', file: 'models/motorized_el_saddle.stl', mat: mats.stepper, parent: elPivot },
       { key: 'telescope', file: 'models/payload_telescope.stl', mat: mats.otaBlue, parent: elPivot },
@@ -452,69 +501,119 @@
     }
 
     const PRESETS = {
+      v3_universal: {
+        cam: [720, 220, 860],
+        target: [0, -290, 0],
+        floorY: -824,
+        motOffset: [0, 8, -8],
+        show: ['v3TripodAlu', 'v3TripodBlack', 'v3UniversalBase', 'v3BottomHw'],
+        explode: false,
+        azel: false,
+        gridVisible: true,
+        specs: `<strong>Active:</strong> v3.0 Direct-Hub Triple-Lock (~252 g PETG)<br/>
+                <strong>Lock:</strong> Tri-Wing 6-face wedges + M10&times;100 tie-rod + blind M6<br/>
+                <strong>Deck (&Oslash;162&times;14):</strong> 6&times;M8 direct, 16&times;M5, 4&times;M6, NOAA 35 mm, 2&times;1/4&quot;-20<br/>
+                <strong>Audit:</strong> 14/14 = 0.000 mm&sup3; (manifold3d), 0 supports`
+      },
+      v3_noaa: {
+        cam: [760, 320, 900],
+        target: [0, -260, 0],
+        floorY: -824,
+        motOffset: [0, 8, -8],
+        show: ['v3TripodAlu', 'v3TripodBlack', 'v3UniversalBase', 'v3BottomHw', 'v3NoaaPayload'],
+        explode: false,
+        azel: false,
+        gridVisible: true,
+        specs: `<strong>Active:</strong> v3.0 + 137 MHz NOAA/METEOR V-Dipole<br/>
+                <strong>Quick-Release:</strong> Drop on &amp; tighten brass M6 (5 sec!)<br/>
+                <strong>Mounting:</strong> 35.0 mm &Oslash;4.4 mm holes + zip-tie &amp; coax slots<br/>
+                <strong>Tip:</strong> Add center 1/4&quot;-20 plug for cameras/antennas`
+      },
+      v3_closeup: {
+        cam: [215, 110, 215],
+        target: [0, -16, 0],
+        floorY: -824,
+        motOffset: [0, 8, -8],
+        explodeMode: 'z',
+        show: ['v3TripodAlu', 'v3TripodBlack', 'v3UniversalBase', 'v3BottomHw'],
+        explode: true,
+        azel: false,
+        gridVisible: false,
+        specs: `<strong>Inspection:</strong> v3.0 Triple-Lock Cast Hub Interface<br/>
+                <strong>Pilot / Collar:</strong> &Oslash;22.15 mm (&Oslash;22.4 bore) / &Oslash;32.1 mm (&Oslash;31.7 OD)<br/>
+                <strong>Crush Gap:</strong> 3.80 mm (steel carries preload, PETG in compression)<br/>
+                <strong>Use slider above</strong> to separate along Z axis`
+      },
+      v3_motorized_telescope: {
+        cam: [780, 340, 860],
+        target: [0, -180, 0],
+        floorY: -824,
+        motOffset: [0, 8, -8],
+        show: ['v3TripodAlu', 'v3TripodBlack', 'v3UniversalBase', 'v3BottomHw', 'azBase', 'azTurret', 'elSaddle', 'telescope'],
+        explode: false,
+        azel: true,
+        gridVisible: true,
+        specs: `<strong>v3.0 + Motorized Az/El:</strong> Direct Concentric 6&times;M8 Flange<br/>
+                <strong>Savings:</strong> -137 mm height, zero Y-fork, zero extra adapter!<br/>
+                <strong>Payload:</strong> Meade 70 mm refractor OTA on Vixen saddle<br/>
+                <strong>Lock:</strong> Full Triple-Lock (M10&times;100 Grade 8.8 tie-rod)`
+      },
+      v3_motorized_dish: {
+        cam: [820, 350, 900],
+        target: [0, -180, 0],
+        floorY: -824,
+        motOffset: [0, 8, -8],
+        show: ['v3TripodAlu', 'v3TripodBlack', 'v3UniversalBase', 'v3BottomHw', 'azBase', 'azTurret', 'elSaddle', 'dish'],
+        explode: false,
+        azel: true,
+        gridVisible: true,
+        specs: `<strong>v3.0 + Motorized Az/El:</strong> Satellite Dish Tracker<br/>
+                <strong>Payload:</strong> &Oslash;420 mm L/S-band parabolic dish (tripod &le; 5 kg)<br/>
+                <strong>Software:</strong> Hamlib rotctld / MeteorTrack / Gpredict / SatDump`
+      },
       universal: {
         cam: [740, 220, 880],
         target: [0, -340, 40],
+        floorY: -960,
+        motOffset: [0, 0, 0],
         show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts'],
         explode: false,
         azel: false,
         gridVisible: true,
-        specs: `<strong>Active:</strong> 3_full_universal_adapter_v2.stl (~190 g PLA)<br/>
+        specs: `<strong>Legacy v2.1:</strong> 3_full_universal_adapter_v2.stl (~190 g PLA)<br/>
                 <strong>Angle:</strong> 45.6&deg; calibrated &rarr; 0.0&deg; dead-level<br/>
-                <strong>Top Grid:</strong> 1/4"-20 + hex trap, 12&times; M5, 35 mm NOAA<br/>
-                <strong>Lug Fit:</strong> 3D-tapered flared wedge (zero play)`
+                <strong>Top Grid:</strong> 1/4"-20 + hex trap, 12&times; M5, 35 mm NOAA`
       },
       noaa: {
         cam: [780, 320, 920],
         target: [30, -280, -30],
+        floorY: -960,
+        motOffset: [0, 0, 0],
         show: ['tripodAlu', 'tripodBlack', 'adapterNoaa', 'noaaPayload'],
         explode: false,
         azel: false,
         gridVisible: true,
-        specs: `<strong>Active:</strong> 2_noaa_137mhz_single_side_mount.stl (~39 g PLA)<br/>
+        specs: `<strong>Legacy v2.1:</strong> 2_noaa_137mhz_single_side_mount.stl (~39 g PLA)<br/>
                 <strong>Antenna:</strong> 137 MHz NOAA/METEOR V-Dipole (2&times; 534 mm rods)<br/>
-                <strong>Fastening:</strong> Twin 35.0 mm &Oslash;4.4 mm holes + zip-tie return slots<br/>
                 <strong>Mount Arm:</strong> +X fork arm (clears slow-motion rod)`
       },
       closeup: {
         cam: [185, 115, 195],
         target: [0, 8, -4],
+        floorY: -960,
+        motOffset: [0, 0, 0],
+        explodeMode: 'notch',
         show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts'],
         explode: true,
         azel: false,
         gridVisible: false,
-        specs: `<strong>Inspection:</strong> Y-Fork U-Notch &amp; 3D-Tapered Lug<br/>
+        specs: `<strong>Legacy v2.1:</strong> Y-Fork U-Notch &amp; 3D-Tapered Lug<br/>
                 <strong>Notch Flare:</strong> 16.0 mm root &rarr; 16.7 mm mouth<br/>
-                <strong>Lug Taper:</strong> 15.80 mm (1.5&deg;) &rarr; 15.96 mm (1.85&deg;)<br/>
                 <strong>Use slider above</strong> to slide adapter along 45.6&deg; axis`
-      },
-      motorized_telescope: {
-        cam: [780, 340, 860],
-        target: [0, -210, 30],
-        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts', 'azBase', 'azTurret', 'elSaddle', 'telescope'],
-        explode: false,
-        azel: true,
-        gridVisible: true,
-        specs: `<strong>Phase 2/3 Concept:</strong> Dual-Axis Stepper Az/El GoTo<br/>
-                <strong>Actuators:</strong> 2&times; NEMA 17 + TMC2209 + ESP32/STM32<br/>
-                <strong>Interface:</strong> Universal Vixen dovetail clamp saddle<br/>
-                <strong>Control:</strong> LX200 / OnStep / Stellarium / MeteorTrack`
-      },
-      motorized_dish: {
-        cam: [820, 350, 900],
-        target: [0, -200, 30],
-        show: ['tripodAlu', 'tripodBlack', 'adapterUniversal', 'bolts', 'azBase', 'azTurret', 'elSaddle', 'dish'],
-        explode: false,
-        azel: true,
-        gridVisible: true,
-        specs: `<strong>Phase 2/3 Concept:</strong> Satellite Dish Tracker<br/>
-                <strong>Payload:</strong> &Oslash;420 mm L-band / S-band parabolic dish<br/>
-                <strong>Interface:</strong> Swaps cleanly onto same Vixen saddle<br/>
-                <strong>Software:</strong> Hamlib rotctld / Gpredict / SatDump`
       }
     };
 
-    let activePreset = 'universal';
+    let activePreset = 'v3_universal';
     let showGrid = true;
     let wireframe = false;
     let autoTrack = false;
@@ -535,13 +634,23 @@
         mesh.visible = showSet.has(k);
       }
       floorGrid.visible = showGrid;
+      floorGrid.position.y = cfg.floorY ?? -824;
+      const mo = cfg.motOffset ?? [0, 0, 0];
+      motorizedGroup.position.set(mo[0], mo[1], mo[2]);
 
-      // Exploded view offset along 45.6 deg U-notch axis
+      // Exploded view offset (Z-axis for v3.0 Direct-Hub, 45.6° U-notch for legacy v2.1)
       const exp = cfg.explode ? parseFloat(explodeSlider.value) : 0;
       explodeVal.textContent = `${exp} mm`;
+      if (parts.v3UniversalBase) {
+        parts.v3UniversalBase.position.set(0, 0, cfg.explodeMode === 'z' ? exp : 0);
+      }
+      if (parts.v3BottomHw) {
+        parts.v3BottomHw.position.set(0, 0, cfg.explodeMode === 'z' ? -exp * 0.7 : 0);
+      }
       if (parts.adapterUniversal) {
         const rad = THREE.MathUtils.degToRad(45.6);
-        parts.adapterUniversal.position.set(0, exp * Math.cos(rad), exp * Math.sin(rad));
+        const eN = cfg.explodeMode === 'notch' ? exp : 0;
+        parts.adapterUniversal.position.set(0, eN * Math.cos(rad), eN * Math.sin(rad));
       }
       if (parts.bolts) {
         parts.bolts.visible = showSet.has('bolts') && exp === 0;
@@ -563,6 +672,8 @@
         b.classList.toggle('active', b.dataset.preset === name);
       });
       document.getElementById('explode-box').style.display = cfg.explode ? 'block' : 'none';
+      const elLbl = document.getElementById('explode-label');
+      if (elLbl) elLbl.textContent = cfg.explodeMode === 'z' ? 'Exploded Separation Along Z Axis' : 'Exploded Insertion Along 45.6° Notch';
       document.getElementById('azel-box').style.display = cfg.azel ? 'block' : 'none';
       document.getElementById('specs-text').innerHTML = cfg.specs;
 
@@ -635,7 +746,7 @@
     // Load all STL meshes
     Promise.all(specs.map(loadSTL))
       .then(() => {
-        setPreset('universal', false);
+        setPreset('v3_universal', false);
         loaderEl.classList.add('hidden');
       })
       .catch((err) => {
